@@ -54,6 +54,8 @@ const T = {
     wTitle: "Selected work",
     wLead: "Real projects with live demos you can open and try.",
     live: "Live demo",
+    probL: "The problem",
+    solL: "The solution",
     buy: "Buy on Khamsat",
     aTitle: "About me",
     aTools: "Tools I use",
@@ -97,6 +99,8 @@ const T = {
     wTitle: "أعمال مختارة",
     wLead: "مشاريع حقيقية بنسخ تجريبية يمكنك فتحها وتجربتها.",
     live: "النسخة التجريبية",
+    probL: "المشكلة",
+    solL: "الحل",
     buy: "اشترِ من خمسات",
     aTitle: "نبذة عني",
     aTools: "الأدوات التي أستخدمها",
@@ -127,10 +131,12 @@ const PROJECTS = [
       "Shamaet Nour Store",
       "A bilingual storefront for candles, perfumes, and home decor with search and filters, cart, wishlist, dark mode, and WhatsApp checkout.",
     ],
+    psEn: ["Small shops lose orders when customers cannot browse products easily or order without a payment gateway.", "A bilingual storefront with search, filters, and a cart, and checkout that sends the order straight to WhatsApp."],
     ar: [
       "متجر شمعة نور",
       "واجهة متجر ثنائية اللغة للشموع والعطور وديكور المنزل، مع بحث وفلاتر وسلة ومفضلة ووضع ليلي وإتمام الطلب عبر واتساب.",
     ],
+    psAr: ["المحلات الصغيرة بتخسر طلبات لما العميل مش بيقدر يتصفح المنتجات بسهولة أو يطلب من غير بوابة دفع.", "متجر بلغتين فيه بحث وفلاتر وسلة، وإتمام الطلب بيوصل مباشرة على واتساب."],
   },
   {
     img: "imgs1/CV.png",
@@ -148,10 +154,12 @@ const PROJECTS = [
       "CV Builder (AR/EN)",
       "A bilingual CV builder with 7 templates, live preview, PDF and Word (.docx) export, a cover letter generator, an ATS checklist, and drag-and-drop sections. Data is saved in the browser.",
     ],
+    psEn: ["Writing a good CV in Arabic and English, in a clean format, takes time and design skills.", "Pick a template, fill in the fields, watch the live preview, and export to PDF or Word in one click."],
     ar: [
       "منشئ السيرة الذاتية (عربي/إنجليزي)",
       "منشئ سير ذاتية ثنائي اللغة بـ 7 قوالب ومعاينة مباشرة وتصدير PDF وWord، مع مولّد خطاب تقديم وقائمة ATS وسحب وإفلات للأقسام. البيانات تُحفظ في المتصفح.",
     ],
+    psAr: ["كتابة سيرة ذاتية شكلها كويس بالعربي والإنجليزي بتاخد وقت وتحتاج مهارة تصميم.", "اختار قالب واملا البيانات وشوف المعاينة مباشرة وصدّر PDF أو Word بضغطة."],
   },
   {
     img: "imgs1/cover.png",
@@ -162,10 +170,12 @@ const PROJECTS = [
       "Invoice Generator (AR/EN)",
       "A bilingual invoice generator with PDF and PNG export, WhatsApp sharing, dark mode, a deposit calculator, client autocomplete, and backup/restore. Data is saved in the browser.",
     ],
+    psEn: ["Freelancers and small businesses often write invoices by hand or in a spreadsheet, which looks unprofessional and is easy to get wrong.", "A form that builds a clean bilingual invoice, calculates totals and deposits, and exports to PDF or PNG for sending on WhatsApp."],
     ar: [
       "نظام الفواتير (عربي/إنجليزي)",
       "نظام فواتير ثنائي اللغة مع تصدير PDF وPNG ومشاركة واتساب ووضع ليلي وحاسبة عربون واقتراح العملاء ونسخ احتياطي واستعادة. البيانات تُحفظ في المتصفح.",
     ],
+    psAr: ["أصحاب الشغل الحر والمشاريع الصغيرة بيكتبوا الفواتير باليد أو في شيت، وشكلها مش احترافي والغلط فيها سهل.", "نموذج بيطلع فاتورة نظيفة بلغتين، بيحسب الإجمالي والعربون، ويصدّر PDF أو PNG للإرسال على واتساب."],
   },
   {
     img: "imgs1/expense.png",
@@ -176,10 +186,12 @@ const PROJECTS = [
       "Expense Tracker",
       "A responsive tracker to record daily spending, organize it by category, and see the running total at a glance, with a category breakdown shown as progress bars. Data stays private in your browser.",
     ],
+    psEn: ["It is hard to know where your money goes when spending is not written down.", "Log each expense with a category, see the running total, and read the breakdown from progress bars. Data stays in your browser."],
     ar: [
       "متتبّع المصروفات",
       "متتبّع متجاوب لتسجيل مصروفاتك اليومية وتصنيفها ومعرفة الإجمالي بنظرة، مع توزيع الفئات بأشرطة تقدّم. بياناتك تبقى خاصة في متصفحك.",
     ],
+    psAr: ["صعب تعرف فلوسك بتروح فين لو المصاريف مش متسجلة.", "سجّل كل مصروف بفئته، وشوف الإجمالي، واقرأ التوزيع من أشرطة التقدم. البيانات بتفضل في متصفحك."],
   },
 ];
 
@@ -192,6 +204,7 @@ function renderProjects() {
   const t = T[lang];
   $("#cases").innerHTML = PROJECTS.map((p) => {
     const [name, desc] = p[lang];
+    p.ps = { en: p.psEn, ar: p.psAr };
     return `<article class="case">
       <div class="frame">
         <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>${new URL(p.live).host}</span></div>
@@ -200,6 +213,7 @@ function renderProjects() {
       <div>
         <h3>${name}</h3>
         <p>${desc}</p>
+        <dl class="ps"><dt>${t.probL}</dt><dd>${p.ps[lang][0]}</dd><dt>${t.solL}</dt><dd>${p.ps[lang][1]}</dd></dl>
         <ul class="tech">${p.tech.map((x) => `<li>${x}</li>`).join("")}</ul>
         <div class="actions">
           <a class="btn" href="${p.live}" target="_blank" rel="noopener">${t.live}</a>
