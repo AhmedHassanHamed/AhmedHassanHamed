@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الخدمات والأسعار | أحمد حسن</title>
+    <meta
+      name="description"
+      content="أحمد حسن، مطوّر واجهات أمامية. مواقع ومتاجر وأدوات ويب متجاوبة بالعربية والإنجليزية، بأسعار ثابتة تبدأ من 27$."
+    />
+    <meta name="theme-color" content="#0f1226" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="author" content="Ahmed Hassan" />
+    <!-- يطبّق اللغة والثيم المحفوظين قبل الرسم، ويخفي المحتوى لحظة صغيرة لحد ما النصوص تتترجم (منعاً لوميض نص إنجليزي) -->
+    <script>
+      (function (d) {
+        try {
+          var t = localStorage.getItem("theme"),
+            l = localStorage.getItem("lang") || "ar";
+          d.dataset.theme = t === "light" ? "light" : "dark";
+          d.lang = l;
+          d.dir = l === "ar" ? "rtl" : "ltr";
+        } catch (e) {}
+        d.classList.add("i18n-pending");
+        setTimeout(function () {
+          d.classList.remove("i18n-pending");
+        }, 3000);
+      })(document.documentElement);
+    </script>
+    <link
+      rel="canonical"
+      href="https://ahmedhassanhamed.github.io/AhmedHassanHamed/"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="Ahmed Hassan" />
+    <meta property="og:title" content="أحمد حسن | مطوّر واجهات أمامية" />
+    <meta
+      property="og:description"
+      content="مواقع ومتاجر ومشاريع ويب سريعة ومتجاوبة بالعربية والإنجليزية. شوف أعمالي بنسخ تجريبية، وأسعار ثابتة تبدأ من 27$."
+    />
+    <meta
+      property="og:url"
+      content="https://ahmedhassanhamed.github.io/AhmedHassanHamed/"
+    />
+    <meta
+      property="og:image"
+      content="https://ahmedhassanhamed.github.io/AhmedHassanHamed/imgs1/og-share.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="أحمد حسن، مطوّر واجهات أمامية" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="أحمد حسن | مطوّر واجهات أمامية" />
+    <meta
+      name="twitter:description"
+      content="مواقع ومتاجر ومشاريع ويب سريعة ومتجاوبة بالعربية والإنجليزية. شوف أعمالي بنسخ تجريبية، وأسعار ثابتة تبدأ من 27$."
+    />
+    <meta
+      name="twitter:image"
+      content="https://ahmedhassanhamed.github.io/AhmedHassanHamed/imgs1/og-share.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- بيانات منظّمة لمحركات البحث (الاسم والمهنة وحساباتك) -->
+    <link rel="icon" href="imgs1/Ahmed.jpeg" />
+    <!-- ترتيب الملفات مهم: style.css ثم pricing.css ثم script.js ثم pricing.js -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="pricing.css" />
+    <link rel="stylesheet" href="premium.css" />
+    <link rel="stylesheet" href="luxe.css" />
+    <script src="script.js" defer></script>
+    <script src="pricing.js" defer></script>
+    <script src="pages.js" defer></script>
+  </head>
+<body data-page="services">
+    <noscript>
+      <p class="noscript-note">
+        الموقع يحتاج JavaScript ليعمل بالكامل. / This site needs JavaScript to
+        work fully.
+        <a href="https://wa.me/201147729020">WhatsApp</a>
+      </p>
+    </noscript>
+    <!-- رابط تخطّى للمحتوى (إمكانية الوصول) -->
+    <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+    <!-- ===== شريط التنقل: الروابط + زرار اللغة والثيم + قائمة الموبايل ===== -->
+    <nav class="nav" aria-label="Main">
+      <div class="wrap">
+        <a href="index.html" class="brand" data-i18n="brand">Ahmed Hassan</a>
+        <ul class="links" id="links">
+          <li><a href="index.html" data-page="index" data-i18n="navHome">Home</a></li>
+          <li><a href="work.html" data-page="work" data-i18n="nav2">Work</a></li>
+          <li><a href="youtube.html" data-page="youtube" data-i18n="navYt">YouTube</a></li>
+          <li><a href="services.html" data-page="services" data-i18n="nav1">Services</a></li>
+          <li><a href="about.html" data-page="about" data-i18n="nav3">About</a></li>
+          <li><a href="contact.html" data-page="contact" data-i18n="nav4">Contact</a></li>
+        </ul>
+        <div class="tools">
+          <button class="pill" id="langBtn" type="button">English</button>
+          <button class="pill" id="themeBtn" type="button">☾</button>
+          <button
+            class="pill menu"
+            id="menuBtn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="links"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main">
+      <section class="sec" id="services">
+        <div class="wrap">
+          <h2 data-i18n="sTitle">Services and prices</h2>
+          <p class="lead" data-i18n="sLead">Fixed prices.</p>
+          <div class="tabs" id="tabs" role="tablist"></div>
+          <div id="svcPanel" role="tabpanel"></div>
+          <p class="note" data-i18n="hourly">
+            Need a small change on a site you already have? Updating text or
+            images, fixing a layout problem, or adding a section is $12 per
+            hour, with a 1-hour minimum. I'll tell you the estimated hours
+            before I start. Bigger work, like new pages or a redesign, gets a
+            fixed quote instead.
+          </p>
+          <p class="note" data-i18n="payNote">
+            Payment methods: Vodafone Cash and InstaPay (I send you the transfer
+            details when we agree), or through the payment system of Khamsat or
+            Nafezly.
+          </p>
+          <h3 class="subh" data-i18n="pTitle">How it works</h3>
+          <ol class="steps">
+            <li data-i18n="p1">
+              1. Tell me about your project. I reply within 24 hours.
+            </li>
+            <li data-i18n="p2">
+              2. You get a fixed quote with the price and delivery date.
+            </li>
+            <li data-i18n="p3">
+              3. You pay 50% to start, and the rest on delivery.
+            </li>
+            <li data-i18n="p4">
+              4. I deliver, make 2 free revisions, and fix any bug within 7 days
+              (30 days in Premium).
+            </li>
+          </ol>
+          <ul class="trust">
+            <li data-i18n="tr1">
+              Prefer a safety net? Order through my Khamsat or Nafezly profile
+              and pay through the platform.
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="sec" id="platforms">
+        <div class="wrap">
+          <h2 data-i18n="platT">Prefer to order through a platform?</h2>
+          <p class="lead" data-i18n="platD">
+            Start with a starter package on Khamsat or Nafezly, and that
+            platform's own payment and dispute rules apply. Larger packages are
+            in the services section above.
+          </p>
+          <div class="plat-grid" id="platGrid"></div>
+        </div>
+      </section>
+      <section class="sec" id="faq">
+        <div class="wrap">
+          <h2 data-i18n="faqT">Frequently asked questions</h2>
+          <div class="faq">
+            <details>
+              <summary data-i18n="faq1q">
+                What does the store include, and what does it not include?
+              </summary>
+              <p data-i18n="faq1a">
+                The store includes a home page, product listing, a cart, and
+                ordering through WhatsApp, in a responsive design. Search,
+                filters, bilingual pages, and extra product pages depend on the
+                package you choose. It does not include online payment, an admin
+                dashboard, or a database, because it is a front-end store.
+              </p>
+            </details>
+            <details>
+              <summary data-i18n="faq2q">How long does a project take?</summary>
+              <p data-i18n="faq2a">
+                Each package shows its delivery time, from 1 to 2 days for
+                design to code up to 14 to 20 days for the largest store
+                package. I confirm the exact date in writing before I start.
+              </p>
+            </details>
+            <details>
+              <summary data-i18n="faq3q">How do I pay?</summary>
+              <p data-i18n="faq3a">
+                You pay 50% to start and the rest on delivery. If you prefer
+                extra protection, you can order through my Khamsat or Nafezly
+                profile and pay through the platform.
+              </p>
+            </details>
+            <details>
+              <summary data-i18n="faq4q">
+                What if I need changes after delivery?
+              </summary>
+              <p data-i18n="faq4a">
+                Every package includes 2 free revision rounds on the agreed
+                work. Small edits to an existing site cost $12 per hour with a
+                1-hour minimum, and bigger changes get a fixed quote.
+              </p>
+            </details>
+            <details>
+              <summary data-i18n="faq5q">Do I own the code?</summary>
+              <p data-i18n="faq5a">
+                Yes. Once the project is paid, all the code and files are yours.
+              </p>
+            </details>
+            <details>
+              <summary data-i18n="faq6q">
+                Who handles hosting and the domain?
+              </summary>
+              <p data-i18n="faq6a">
+                I can publish your site on free hosting and send you the link. A
+                paid domain name is bought on your own account, and I can help
+                you connect it.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== الفوتر ===== -->
+    <footer>
+      <p>
+        &copy; <span id="year">2026</span>
+        <span data-i18n="foot">Ahmed Hassan. All rights reserved.</span>
+      </p>
+    </footer>
+    <!-- ===== زرار واتساب العائم (رابطه بيتظبط من pricing.js) ===== -->
+    <a
+      class="wa-float"
+      id="waFloat"
+      href="https://wa.me/201147729020"
+      target="_blank"
+      rel="noopener"
+    >
+      <img src="imgs1/WhatsApp.jpeg" alt="" width="44" height="44" />
+      <span data-i18n="waChat">Chat on WhatsApp</span>
+    </a>
+    <!-- ===== زرار الطلوع لفوق: يظهر بعد النزول شوية، وعلى الجانب المقابل لزرار واتساب ===== -->
+    <a class="to-top" id="toTop" href="#top">
+      <svg
+        viewBox="0 0 24 24"
+        width="22"
+        height="22"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 19V5M5 12l7-7 7 7" />
+      </svg>
+      <span class="sr-only" data-i18n="toTop">Back to top</span>
+    </a>
+  </body>
+</html>
