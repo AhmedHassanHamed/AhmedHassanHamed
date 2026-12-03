@@ -98,7 +98,7 @@
     <link rel="stylesheet" href="pricing.css" />
     <link rel="stylesheet" href="premium.css" />
     <link rel="stylesheet" href="luxe.css" />
-    <link rel="stylesheet" href="shabaka.css" />
+    <link rel="stylesheet" href="shabaka.css?v=2" />
     <script src="script.js" defer></script>
     <script src="pricing.js" defer></script>
     <script src="pages.js" defer></script>
@@ -223,64 +223,109 @@
       <!-- ===== قسم مشروع شبكة (دراسة حالة) ===== -->
       <section class="sec shabaka" id="shabaka">
         <div class="wrap">
-          <p class="shkicker" data-i18n="shKicker">مشروع من بنات أفكاري</p>
-          <h2 data-i18n="shTitle">شبكة: منصة كاملة لتنفيذ مشاريع البرمجة</h2>
-          <p class="lead" data-i18n="shLead">
-            مش صفحة تعريفية. منصة شغّالة فيها طلب المشروع، وعرض السعر، ولوحة
-            تحكم للعميل والمنفذ، ودفع إلكتروني، وسياسة استرداد مكتوبة. بنيتها من
-            الصفر، وبتشتغل عربي وإنجليزي.
-          </p>
-          <div class="shcard">
-            <ul class="shfeat">
-              <li>
-                <h3 data-i18n="shF1T">دفع منظم من الطرفين</h3>
-                <p data-i18n="shF1D">
-                  العميل بيدفع قبل بدء التنفيذ، والمبلغ بيفضل محفوظ لحد ما يقبل
-                  التسليم، وبعدها بيتحوّل للمنفذ ناقص عمولة ١٠٪ على المنفذ بس.
-                </p>
-              </li>
-              <li>
-                <h3 data-i18n="shF2T">لوحات تحكم كاملة</h3>
-                <p data-i18n="shF2D">
-                  لوحة للعميل يتابع فيها طلباته، ولوحة للمنفذ فيها ملفه وأعماله،
-                  ولوحة إدارة للفريق.
-                </p>
-              </li>
-              <li>
-                <h3 data-i18n="shF3T">طلب وعرض بنفس الشكل</h3>
-                <p data-i18n="shF3D">
-                  العميل بيوصف المشروع وميزانيته وميعاده في خطوات واضحة، والمنفذ
-                  بيقدّم عرضه بنفس الترتيب، فمفيش تفاصيل بتضيع في الشات.
-                </p>
-              </li>
-              <li>
-                <h3 data-i18n="shF4T">عربي وإنجليزي من الأساس</h3>
-                <p data-i18n="shF4D">
-                  الواجهة كلها بتتبدّل بين العربي والإنجليزي بضغطة، ومبنية RTL من
-                  الأول مش ترجمة ملزوقة على تصميم إنجليزي.
-                </p>
-              </li>
-            </ul>
+          <div class="shhead">
+            <p class="shkicker" data-i18n="shKicker">مشروع من بنات أفكاري</p>
+            <h2 data-i18n="shTitle">شبكة: منصة كاملة لتنفيذ مشاريع البرمجة</h2>
+            <p class="lead" data-i18n="shLead">
+              مش صفحة تعريفية. منصة شغّالة فيها طلب المشروع، وعرض السعر، ولوحة
+              تحكم للعميل والمنفذ، ودفع إلكتروني، وسياسة استرداد مكتوبة. بنيتها
+              من الصفر، وبتشتغل عربي وإنجليزي.
+            </p>
           </div>
-          <p class="shtechlabel" data-i18n="shTechLabel">اتبنت بـ</p>
-          <ul class="tech">
-            <li>HTML5</li>
-            <li>CSS3</li>
-            <li>JavaScript</li>
-            <li>RTL</li>
-            <li>PWA</li>
-            <li>Supabase</li>
-            <li>GitHub Pages</li>
-          </ul>
-          <div class="actions">
+          <div class="shhero">
             <a
-              class="btn"
+              class="shshot"
               href="https://ahmedhassanhamed.github.io/shabaka/"
               target="_blank"
               rel="noopener"
-              data-i18n="shCta"
-              >شوف المنصة لايف</a
+              aria-label="Shabaka"
             >
+              <span class="shbar" dir="ltr"
+                ><i></i><i></i><i></i
+                ><em>ahmedhassanhamed.github.io/shabaka</em></span
+              >
+              <img
+                src="1-shabaka-home.jpg"
+                width="1280"
+                height="600"
+                alt="Shabaka platform home page"
+                loading="lazy"
+              />
+            </a>
+            <div class="shside">
+              <ul class="shstats">
+                <li>
+                  <b dir="ltr">4</b
+                  ><span data-i18n="shS1">خطوات لطلب المشروع</span>
+                </li>
+                <li>
+                  <b dir="ltr">10%</b
+                  ><span data-i18n="shS2">عمولة على المنفذ بس</span>
+                </li>
+                <li>
+                  <b dir="ltr">3</b
+                  ><span data-i18n="shS3">لوحات: عميل ومنفذ وإدارة</span>
+                </li>
+                <li>
+                  <b dir="ltr">AR / EN</b
+                  ><span data-i18n="shS4">واجهة كاملة بلغتين</span>
+                </li>
+              </ul>
+              <a
+                class="btn"
+                href="https://ahmedhassanhamed.github.io/shabaka/"
+                target="_blank"
+                rel="noopener"
+                data-i18n="shCta"
+                >شوف المنصة لايف</a
+              >
+            </div>
+          </div>
+          <ul class="shfeat">
+            <li>
+              <span class="shnum">01</span>
+              <h3 data-i18n="shF1T">دفع منظم من الطرفين</h3>
+              <p data-i18n="shF1D">
+                العميل بيدفع قبل بدء التنفيذ، والمبلغ بيفضل محفوظ لحد ما يقبل
+                التسليم، وبعدها بيتحوّل للمنفذ ناقص عمولة ١٠٪ على المنفذ بس.
+              </p>
+            </li>
+            <li>
+              <span class="shnum">02</span>
+              <h3 data-i18n="shF2T">لوحات تحكم كاملة</h3>
+              <p data-i18n="shF2D">
+                لوحة للعميل يتابع فيها طلباته، ولوحة للمنفذ فيها ملفه وأعماله،
+                ولوحة إدارة للفريق.
+              </p>
+            </li>
+            <li>
+              <span class="shnum">03</span>
+              <h3 data-i18n="shF3T">طلب وعرض بنفس الشكل</h3>
+              <p data-i18n="shF3D">
+                العميل بيوصف المشروع وميزانيته وميعاده في خطوات واضحة، والمنفذ
+                بيقدّم عرضه بنفس الترتيب، فمفيش تفاصيل بتضيع في الشات.
+              </p>
+            </li>
+            <li>
+              <span class="shnum">04</span>
+              <h3 data-i18n="shF4T">عربي وإنجليزي من الأساس</h3>
+              <p data-i18n="shF4D">
+                الواجهة كلها بتتبدّل بين العربي والإنجليزي بضغطة، ومبنية RTL من
+                الأول مش ترجمة ملزوقة على تصميم إنجليزي.
+              </p>
+            </li>
+          </ul>
+          <div class="shtech">
+            <span class="shtechlabel" data-i18n="shTechLabel">اتبنت بـ</span>
+            <ul class="tech">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript</li>
+              <li>RTL</li>
+              <li>PWA</li>
+              <li>Supabase</li>
+              <li>GitHub Pages</li>
+            </ul>
           </div>
         </div>
       </section>
