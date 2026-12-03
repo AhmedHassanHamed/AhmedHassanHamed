@@ -1,59 +1,176 @@
 /* ===== قسم مشروع شبكة في البورتفوليو ===== */
+.shabaka {
+  padding-bottom: 120px;
+}
+.shabaka .shhead {
+  max-width: 720px;
+  margin-bottom: 36px;
+}
 .shabaka .shkicker {
   display: inline-block;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   padding: 4px 12px;
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--accent);
   font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.2px;
 }
 .shabaka .lead {
+  margin-bottom: 0;
+}
+.shabaka .shhero {
+  display: grid;
+  gap: 24px;
+  align-items: stretch;
   margin-bottom: 28px;
 }
-.shabaka .shcard {
-  padding: 26px 22px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--surface);
-  box-shadow: 0 24px 48px -34px rgba(0, 0, 0, 0.65);
+@media (min-width: 900px) {
+  .shabaka .shhero {
+    grid-template-columns: 1.55fr 1fr;
+    gap: 32px;
+  }
 }
-.shabaka .shfeat {
+.shabaka .shshot {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 30px 60px -36px rgba(15, 23, 60, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.shabaka .shshot:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 36px 70px -34px rgba(15, 23, 60, 0.55);
+}
+.shabaka .shbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 88%, var(--line));
+}
+.shabaka .shbar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.shabaka .shbar em {
+  flex: 1;
+  margin-inline-start: 10px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted, inherit);
+  font-size: 0.74rem;
+  font-style: normal;
+  opacity: 0.8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.shabaka .shshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.shabaka .shside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+.shabaka .shstats {
   display: grid;
-  gap: 22px;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-@media (min-width: 760px) {
+.shabaka .shstats li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 16px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.shabaka .shstats b {
+  color: var(--accent);
+  font-size: 1.6rem;
+  line-height: 1.1;
+  font-weight: 800;
+  text-align: start;
+}
+.shabaka .shstats span {
+  color: var(--head);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.shabaka .shside .btn {
+  align-self: flex-start;
+  padding: 12px 26px;
+}
+.shabaka .shfeat {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 620px) {
   .shabaka .shfeat {
     grid-template-columns: 1fr 1fr;
-    gap: 26px 30px;
+  }
+}
+@media (min-width: 1000px) {
+  .shabaka .shfeat {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
   }
 }
 .shabaka .shfeat li {
-  padding-inline-start: 14px;
-  border-inline-start: 2px solid var(--accent);
+  padding: 20px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.shabaka .shnum {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
 }
 .shabaka .shfeat h3 {
-  margin-bottom: 6px;
-  font-size: 1.05rem;
+  margin: 0 0 8px;
+  font-size: 1.02rem;
 }
 .shabaka .shfeat p {
-  font-size: 0.95rem;
-  line-height: 1.75;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+.shabaka .shtech {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
 }
 .shabaka .shtechlabel {
-  margin: 22px 0 0;
   color: var(--head);
   font-size: 0.85rem;
   font-weight: 600;
 }
 .shabaka .tech {
-  margin: 12px 0 22px;
-}
-.shabaka .tech li {
-  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  margin: 0;
 }
