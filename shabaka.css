@@ -1,6 +1,6 @@
 /* ===== قسم مشروع شبكة في البورتفوليو ===== */
 .shabaka {
-  padding-bottom: 120px;
+  padding-bottom: 96px;
 }
 .shabaka .shhead {
   max-width: 720px;
@@ -80,12 +80,13 @@
 .shabaka .shside {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   gap: 20px;
 }
 .shabaka .shstats {
   display: grid;
+  flex: 1;
   grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
   gap: 12px;
   margin: 0;
   padding: 0;
@@ -102,10 +103,13 @@
 }
 .shabaka .shstats b {
   color: var(--accent);
-  font-size: 1.6rem;
+  font-size: 1.9rem;
   line-height: 1.1;
   font-weight: 800;
-  text-align: start;
+  text-align: left;
+}
+html[dir="rtl"] .shabaka .shstats b {
+  text-align: right;
 }
 .shabaka .shstats span {
   color: var(--head);
