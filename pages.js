@@ -27,7 +27,7 @@
   const SERIES = [
     {
       playlist: "https://www.youtube.com/playlist?list=PLPIvUIzA6Vo0",
-      cover: "imgs1/yt-3F7psCirdrQ.jpg",
+      cover: "imgs1/yt-3F7psCirdrQ.webp",
       ar: [
         "سلسلة HTML من الصفر",
         "سلسلة للمبتدئين، حلقة بحلقة وبالترتيب، من غير أي خبرة سابقة. وحلقات جديدة جاية.",
@@ -52,7 +52,7 @@
     const l = document.documentElement.lang === "en" ? "en" : "ar";
     const u = UI[l];
     box.innerHTML = SERIES.map((s) => {
-      const card = '<a class="vcard" href="' + s.playlist + '" target="_blank" rel="noopener"><span class="vthumb"><img src="' + s.cover + '" alt="" loading="lazy" width="480" height="360" /><i class="play" aria-hidden="true"></i><em>' + u.playlist + '</em></span><span class="vtitle" dir="auto">' + esc(s[l][2]) + '</span></a>';
+      const card = '<a class="vcard" href="' + s.playlist + '" target="_blank" rel="noopener"><span class="vthumb"><img src="' + s.cover + '" alt="" loading="lazy" width="1280" height="720" /><i class="play" aria-hidden="true"></i><em>' + u.playlist + '</em></span><span class="vtitle" dir="auto">' + esc(s[l][2]) + '</span></a>';
       return '<article class="series"><div class="series-info"><span class="series-badge">' + u.badge + '</span><h3>' + esc(s[l][0]) + '</h3><p>' + esc(s[l][1]) + '</p><ul class="series-meta">' + u.m.map((x) => '<li>' + x + '</li>').join("") + '<li>' + u.full + '</li></ul><a class="btn" href="' + s.playlist + '" target="_blank" rel="noopener">' + u.cta + '</a></div><div class="vgrid series-eps">' + card + '</div></article>';
     }).join("");
   }
