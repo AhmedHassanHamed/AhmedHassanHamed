@@ -1,274 +1,177 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>الخدمات والأسعار | أحمد حسن</title>
-    <meta
-      name="description"
-      content="أحمد حسن، مطوّر واجهات أمامية. مواقع ومتاجر وأدوات ويب متجاوبة بالعربية والإنجليزية، بأسعار ثابتة تبدأ من 27$."
-    />
-    <meta name="theme-color" content="#0f1226" />
-    <meta name="color-scheme" content="dark light" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-ar="الخدمات والأسعار · أحمد حسن" data-en="Services and prices · Ahmed Hassan">الخدمات والأسعار · أحمد حسن</title>
+    <meta name="description" data-ar="خمس خدمات بخمس أسعار مكتوبة: متجر، موقع شركة، صفحة هبوط، موقع بورتفوليو، ومن التصميم للكود. ثلاث باقات لكل خدمة وموعد تسليم واضح." data-en="Five services with written prices: store, company site, landing page, portfolio site and design to code. Three tiers each and a clear delivery date." content="خمس خدمات بخمس أسعار مكتوبة: متجر، موقع شركة، صفحة هبوط، موقع بورتفوليو، ومن التصميم للكود. ثلاث باقات لكل خدمة وموعد تسليم واضح." />
+    <meta name="theme-color" content="#0e0e10" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="author" content="Ahmed Hassan" />
-    <!-- يطبّق اللغة والثيم المحفوظين قبل الرسم، ويخفي المحتوى لحظة صغيرة لحد ما النصوص تتترجم (منعاً لوميض نص إنجليزي) -->
-    <script>
-      (function (d) {
-        try {
-          var t = localStorage.getItem("theme"),
-            l = localStorage.getItem("lang") || "ar";
-          d.dataset.theme = t === "light" ? "light" : "dark";
-          d.lang = l;
-          d.dir = l === "ar" ? "rtl" : "ltr";
-        } catch (e) {}
-        d.classList.add("i18n-pending");
-        setTimeout(function () {
-          d.classList.remove("i18n-pending");
-        }, 3000);
-      })(document.documentElement);
-    </script>
-    <link
-      rel="canonical"
-      href="https://ahmedhassanhamed.github.io/AhmedHassanHamed/"
-    />
+    <link rel="canonical" href="https://ahmedhassanhamed.github.io/AhmedHassanHamed/services.html" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ar_EG" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:site_name" content="Ahmed Hassan" />
-    <meta property="og:title" content="أحمد حسن | مطوّر واجهات أمامية" />
-    <meta
-      property="og:description"
-      content="مواقع ومتاجر ومشاريع ويب سريعة ومتجاوبة بالعربية والإنجليزية. شوف أعمالي بنسخ تجريبية، وأسعار ثابتة تبدأ من 27$."
-    />
-    <meta
-      property="og:url"
-      content="https://ahmedhassanhamed.github.io/AhmedHassanHamed/"
-    />
-    <meta
-      property="og:image"
-      content="https://ahmedhassanhamed.github.io/AhmedHassanHamed/imgs1/og-share.png"
-    />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:alt" content="أحمد حسن، مطوّر واجهات أمامية" />
+    <meta property="og:title" content="Services and prices · Ahmed Hassan" />
+    <meta property="og:description" content="Five services with written prices: store, company site, landing page, portfolio site and design to code. Three tiers each and a clear delivery date." />
+    <meta property="og:url" content="https://ahmedhassanhamed.github.io/AhmedHassanHamed/services.html" />
+    <meta property="og:image" content="https://ahmedhassanhamed.github.io/AhmedHassanHamed/og.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="أحمد حسن | مطوّر واجهات أمامية" />
-    <meta
-      name="twitter:description"
-      content="مواقع ومتاجر ومشاريع ويب سريعة ومتجاوبة بالعربية والإنجليزية. شوف أعمالي بنسخ تجريبية، وأسعار ثابتة تبدأ من 27$."
-    />
-    <meta
-      name="twitter:image"
-      content="https://ahmedhassanhamed.github.io/AhmedHassanHamed/imgs1/og-share.png"
-    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/mark-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="assets/mark-180.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-    <!-- بيانات منظّمة لمحركات البحث (الاسم والمهنة وحساباتك) -->
-    <link rel="icon" href="imgs1/Ahmed.jpeg" />
-    <!-- ترتيب الملفات مهم: style.css ثم pricing.css ثم script.js ثم pricing.js -->
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="pricing.css" />
-    <link rel="stylesheet" href="premium.css" />
-    <link rel="stylesheet" href="luxe.css" />
-    <script src="script.js" defer></script>
-    <script src="pricing.js" defer></script>
-    <script src="pages.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <script>
+      (function () {
+        try {
+          var l = localStorage.getItem("lang");
+          if (l === "en") { document.documentElement.lang = "en"; document.documentElement.dir = "ltr"; }
+          var t = localStorage.getItem("theme");
+          if (t) document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
   </head>
-<body data-page="services">
-    <noscript>
-      <p class="noscript-note">
-        الموقع يحتاج JavaScript ليعمل بالكامل. / This site needs JavaScript to
-        work fully.
-        <a href="https://wa.me/201147729020">WhatsApp</a>
-      </p>
-    </noscript>
-    <!-- رابط تخطّى للمحتوى (إمكانية الوصول) -->
-    <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
-
-    <!-- ===== شريط التنقل: الروابط + زرار اللغة والثيم + قائمة الموبايل ===== -->
-    <nav class="nav" aria-label="Main">
-      <div class="wrap">
-        <a href="index.html" class="brand" data-i18n="brand">Ahmed Hassan</a>
-        <ul class="links" id="links">
-          <li><a href="index.html" data-page="index" data-i18n="navHome">Home</a></li>
-          <li><a href="work.html" data-page="work" data-i18n="nav2">Work</a></li>
-          <li><a href="youtube.html" data-page="youtube" data-i18n="navYt">YouTube</a></li>
-          <li><a href="services.html" data-page="services" data-i18n="nav1">Services</a></li>
-          <li><a href="about.html" data-page="about" data-i18n="nav3">About</a></li>
-          <li><a href="contact.html" data-page="contact" data-i18n="nav4">Contact</a></li>
-        </ul>
-        <div class="tools">
-          <button class="pill" id="langBtn" type="button">English</button>
-          <button class="pill" id="themeBtn" type="button">☾</button>
-          <button
-            class="pill menu"
-            id="menuBtn"
-            type="button"
-            aria-expanded="false"
-            aria-controls="links"
-          >
-            ☰
+  <body>
+    <a class="skip" href="#main"><span><span class="ar">تخطَّ إلى المحتوى</span><span class="en">Skip to content</span></span></a>
+    <header class="site-head">
+      <div class="wrap head-in">
+        <a class="brand" href="index.html" aria-label="Ahmed Hassan">
+          <span class="brand-mark" aria-hidden="true"><img src="assets/mark-ink.svg" alt="" width="20" height="20"></span>
+          <span class="brand-name">
+            <b><span><span class="ar">أحمد حسن</span><span class="en">Ahmed Hassan</span></span></b>
+            <i><span><span class="ar">مطوّر واجهات أمامية</span><span class="en">Front-end developer</span></span></i>
+          </span>
+        </a>
+        <nav class="nav" id="nav" aria-label="Main"><a href="services.html" aria-current="page"><span><span class="ar">الخدمات</span><span class="en">Services</span></span></a><a href="work.html"><span><span class="ar">أعمالي</span><span class="en">Work</span></span></a><a href="about.html"><span><span class="ar">عني</span><span class="en">About</span></span></a><a href="contact.html"><span><span class="ar">تواصل</span><span class="en">Contact</span></span></a><a class="nav-wa" href="https://wa.me/201147729020" data-wa data-wa-ar="مرحباً أحمد، شفت البورتفوليو وعايز أعرف سعر مشروع: " data-wa-en="Hi Ahmed, I saw your portfolio and I'd like a quote for: " target="_blank" rel="noopener"><span><span class="ar">كلّمني على واتساب</span><span class="en">WhatsApp me</span></span></a></nav>
+        <div class="head-actions">
+          <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
+          <button class="icon-btn" id="themeBtn" type="button" aria-label="الوضع الغامق">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          </button>
+          <a class="btn btn-primary btn-sm head-cta" href="https://wa.me/201147729020" data-wa data-wa-ar="مرحباً أحمد، شفت البورتفوليو وعايز أعرف سعر مشروع: " data-wa-en="Hi Ahmed, I saw your portfolio and I'd like a quote for: " target="_blank" rel="noopener"><span><span class="ar">كلّمني على واتساب</span><span class="en">WhatsApp me</span></span></a>
+          <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
         </div>
       </div>
-    </nav>
+    </header>
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html"><span><span class="ar">الرئيسية</span><span class="en">Home</span></span></a><span class="sep">/</span><span><span><span class="ar">الخدمات</span><span class="en">Services</span></span></span></nav>
+      <h1><span><span class="ar">الخدمات والأسعار، مكتوبة من غير مفاجآت.</span><span class="en">Services and prices, written with no surprises.</span></span></h1>
+      <p class="lead"><span><span class="ar">خمس خدمات، كل واحدة بثلاث باقات: السعر ومدة التسليم والمميزات مكتوبين قبل ما نبدأ. الدفع ٥٠٪ مقدم والباقي عند التسليم.</span><span class="en">Five services, three tiers each: price, delivery time and features are written before we start. 50% up front, the rest on delivery.</span></span></p>
+      <div class="page-head-meta"><span><span><span class="ar">الأسعار</span><span class="en">Prices</span></span> <b><bdi dir="ltr">USD</bdi></b></span><span><span><span class="ar">الدفع</span><span class="en">Payment</span></span> <b><bdi dir="ltr">50%</bdi></b></span><span><span><span class="ar">الرد</span><span class="en">Reply</span></span> <b><bdi dir="ltr">24h</bdi></b></span><span><span><span class="ar">تعديلات إضافية</span><span class="en">Extra edits</span></span> <b><bdi dir="ltr">$12/h</bdi></b></span></div>
+    </div>
+  </div>
 
-    <main id="main">
-      <section class="sec" id="services">
-        <div class="wrap">
-          <h2 data-i18n="sTitle">Services and prices</h2>
-          <p class="lead" data-i18n="sLead">Fixed prices.</p>
-          <div class="tabs" id="tabs" role="tablist"></div>
-          <div id="svcPanel" role="tabpanel"></div>
-          <p class="note" data-i18n="hourly">
-            Need a small change on a site you already have? Updating text or
-            images, fixing a layout problem, or adding a section is $12 per
-            hour, with a 1-hour minimum. I'll tell you the estimated hours
-            before I start. Bigger work, like new pages or a redesign, gets a
-            fixed quote instead.
-          </p>
-          <p class="note" data-i18n="payNote">
-            Payment methods: Vodafone Cash and InstaPay (I send you the transfer
-            details when we agree), or through the payment system of Khamsat or
-            Nafezly.
-          </p>
-          <h3 class="subh" data-i18n="pTitle">How it works</h3>
-          <ol class="steps">
-            <li data-i18n="p1">
-              1. Tell me about your project. I reply within 24 hours.
-            </li>
-            <li data-i18n="p2">
-              2. You get a fixed quote with the price and delivery date.
-            </li>
-            <li data-i18n="p3">
-              3. You pay 50% to start, and the rest on delivery.
-            </li>
-            <li data-i18n="p4">
-              4. I deliver, make 2 free revisions, and fix any bug within 7 days
-              (30 days in Premium).
-            </li>
-          </ol>
-          <ul class="trust">
-            <li data-i18n="tr1">
-              Prefer a safety net? Order through my Khamsat or Nafezly profile
-              and pay through the platform.
-            </li>
-          </ul>
+  <section class="sec">
+    <div class="wrap">
+      <div class="rows"><a class="row" href="store.html">
+  <div>
+    <div class="row-name"><span><span class="ar">متجر إلكتروني مفصّل عليك</span><span class="en">Custom online store</span></span> <span class="arrow" aria-hidden="true">→</span></div>
+    <p class="row-desc"><span><span class="ar">منتجاتك ممتازة لكن لا تعرف كيف تعرضها؟ أبني لك متجراً حول علامتك ومنتجاتك وطريقة بيعك. متجر واجهة أمامية: الطلبات تصل عبر واتساب (بدون دفع إلكتروني أو لوحة تحكم).</span><span class="en">Your products are great but hard to show online? I build a store around your brand, your products, and the way you sell. Front-end store: orders arrive on WhatsApp (no online payment or admin dashboard).</span></span></p>
+  </div>
+  <div class="row-meta"><span class="row-price"><bdi dir="ltr">$120 – $380</bdi></span><span><span><span class="ar">تسليم <bdi dir="ltr">5-7</bdi> يوم</span><span class="en"><bdi dir="ltr">5-7</bdi> days delivery</span></span></span></div>
+  <span class="row-cta"><span><span class="ar">الباقات</span><span class="en">Tiers</span></span></span>
+</a><a class="row" href="business.html">
+  <div>
+    <div class="row-name"><span><span class="ar">موقع شركة</span><span class="en">Business website</span></span> <span class="arrow" aria-hidden="true">→</span></div>
+    <p class="row-desc"><span><span class="ar">موقع متعدد الصفحات يعرض شركتك بوضوح على أي شاشة.</span><span class="en">A multi-page site that presents your company clearly on any screen.</span></span></p>
+  </div>
+  <div class="row-meta"><span class="row-price"><bdi dir="ltr">$90 – $260</bdi></span><span><span><span class="ar">تسليم <bdi dir="ltr">5-7</bdi> يوم</span><span class="en"><bdi dir="ltr">5-7</bdi> days delivery</span></span></span></div>
+  <span class="row-cta"><span><span class="ar">الباقات</span><span class="en">Tiers</span></span></span>
+</a><a class="row" href="landing.html">
+  <div>
+    <div class="row-name"><span><span class="ar">صفحة هبوط</span><span class="en">Landing page</span></span> <span class="arrow" aria-hidden="true">→</span></div>
+    <p class="row-desc"><span><span class="ar">صفحة واحدة مركّزة تشرح عرضك وتسهّل التواصل معك.</span><span class="en">One focused page that explains your offer and makes it easy to contact you.</span></span></p>
+  </div>
+  <div class="row-meta"><span class="row-price"><bdi dir="ltr">$40 – $110</bdi></span><span><span><span class="ar">تسليم <bdi dir="ltr">2</bdi> يوم</span><span class="en"><bdi dir="ltr">2</bdi> days delivery</span></span></span></div>
+  <span class="row-cta"><span><span class="ar">الباقات</span><span class="en">Tiers</span></span></span>
+</a><a class="row" href="portfolio.html">
+  <div>
+    <div class="row-name"><span><span class="ar">موقع بورتفوليو شخصي</span><span class="en">Personal portfolio website</span></span> <span class="arrow" aria-hidden="true">→</span></div>
+    <p class="row-desc"><span><span class="ar">موقع أنيق يعرض أعمالك ومهاراتك وبيانات التواصل، ليجدك العملاء وأصحاب العمل ويثقوا بك.</span><span class="en">A clean website that shows your work, skills, and contact details, so clients and employers can find you and trust you.</span></span></p>
+  </div>
+  <div class="row-meta"><span class="row-price"><bdi dir="ltr">$27 – $90</bdi></span><span><span><span class="ar">تسليم <bdi dir="ltr">3-4</bdi> يوم</span><span class="en"><bdi dir="ltr">3-4</bdi> days delivery</span></span></span></div>
+  <span class="row-cta"><span><span class="ar">الباقات</span><span class="en">Tiers</span></span></span>
+</a><a class="row" href="design.html">
+  <div>
+    <div class="row-name"><span><span class="ar">من التصميم إلى الكود</span><span class="en">Design to code</span></span> <span class="arrow" aria-hidden="true">→</span></div>
+    <p class="row-desc"><span><span class="ar">تصميمك من Figma أو PSD يتحول إلى HTML و CSS نظيف. السعر للصفحة.</span><span class="en">Your Figma or PSD design turned into clean HTML and CSS. Price per page.</span></span></p>
+  </div>
+  <div class="row-meta"><span class="row-price"><bdi dir="ltr">$20 – $45</bdi></span><span><span><span class="ar">تسليم <bdi dir="ltr">1-2</bdi> يوم</span><span class="en"><bdi dir="ltr">1-2</bdi> days delivery</span></span></span></div>
+  <span class="row-cta"><span><span class="ar">الباقات</span><span class="en">Tiers</span></span></span>
+</a></div>
+      <p class="sec-lead" style="margin-block-start:26px"><span><span class="ar">مشروعك مش على المقاس ده؟ <a href='contact.html' style='color:var(--gold-deep);font-weight:600'>ابعتلي التفاصيل</a> وأرد بعرض سعر مخصّص خلال ٢٤ ساعة.</span><span class="en">Not on this list? <a href='contact.html' style='color:var(--gold-deep);font-weight:600'>Send the details</a> and I will quote it within 24 hours.</span></span></p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-label"><span>FAQ</span><span><span class="ar">أسئلة متكررة</span><span class="en">Questions</span></span></p>
+          <h2><span><span class="ar">اللي العملاء بيسألوا عنه قبل ما نبدأ.</span><span class="en">What clients ask before we start.</span></span></h2>
         </div>
-      </section>
-      <section class="sec" id="platforms">
-        <div class="wrap">
-          <h2 data-i18n="platT">Prefer to order through a platform?</h2>
-          <p class="lead" data-i18n="platD">
-            Start with a starter package on Khamsat or Nafezly, and that
-            platform's own payment and dispute rules apply. Larger packages are
-            in the services section above.
-          </p>
-          <div class="plat-grid" id="platGrid"></div>
-        </div>
-      </section>
-      <section class="sec" id="faq">
-        <div class="wrap">
-          <h2 data-i18n="faqT">Frequently asked questions</h2>
-          <div class="faq">
-            <details>
-              <summary data-i18n="faq1q">
-                What does the store include, and what does it not include?
-              </summary>
-              <p data-i18n="faq1a">
-                The store includes a home page, product listing, a cart, and
-                ordering through WhatsApp, in a responsive design. Search,
-                filters, bilingual pages, and extra product pages depend on the
-                package you choose. It does not include online payment, an admin
-                dashboard, or a database, because it is a front-end store.
-              </p>
-            </details>
-            <details>
-              <summary data-i18n="faq2q">How long does a project take?</summary>
-              <p data-i18n="faq2a">
-                Each package shows its delivery time, from 1 to 2 days for
-                design to code up to 14 to 20 days for the largest store
-                package. I confirm the exact date in writing before I start.
-              </p>
-            </details>
-            <details>
-              <summary data-i18n="faq3q">How do I pay?</summary>
-              <p data-i18n="faq3a">
-                You pay 50% to start and the rest on delivery. If you prefer
-                extra protection, you can order through my Khamsat or Nafezly
-                profile and pay through the platform.
-              </p>
-            </details>
-            <details>
-              <summary data-i18n="faq4q">
-                What if I need changes after delivery?
-              </summary>
-              <p data-i18n="faq4a">
-                Every package includes 2 free revision rounds on the agreed
-                work. Small edits to an existing site cost $12 per hour with a
-                1-hour minimum, and bigger changes get a fixed quote.
-              </p>
-            </details>
-            <details>
-              <summary data-i18n="faq5q">Do I own the code?</summary>
-              <p data-i18n="faq5a">
-                Yes. Once the project is paid, all the code and files are yours.
-              </p>
-            </details>
-            <details>
-              <summary data-i18n="faq6q">
-                Who handles hosting and the domain?
-              </summary>
-              <p data-i18n="faq6a">
-                I can publish your site on free hosting and send you the link. A
-                paid domain name is bought on your own account, and I can help
-                you connect it.
-              </p>
-            </details>
+      </div>
+      <div class="faq">
+        <details open><summary><span><span class="ar">إزاي الدفع؟</span><span class="en">How do I pay?</span></span></summary><p><span><span class="ar">٥٠٪ مقدم والباقي عند التسليم. بتدفع PayPal أو InstaPay أو فودافون كاش، أو من خلال خمسات أو نفذلي لو تحب تدفع من جوه المنصة وأنا أتحمّل نسبة المنصة.</span><span class="en">50% up front and the rest on delivery. Payment by PayPal, InstaPay or Vodafone Cash, or through Khamsat or Nafezly if you prefer paying inside the platform; I cover the platform fee.</span></span></p></details><details><summary><span><span class="ar">والتعديلات بعد التسليم؟</span><span class="en">What about edits after delivery?</span></span></summary><p><span><span class="ar">كل باقة فيها جولتي تعديل مجانيتين على الشغل المتفق عليه. بعد كده التعديلات بـ ١٢ دولار للساعة بحد أدنى ساعة، والأعمال الكبيرة بعرض سعر ثابت.</span><span class="en">Every tier includes two free revision rounds on the agreed scope. After that, edits are $12 an hour with a one hour minimum, and larger work gets a fixed quote.</span></span></p></details><details><summary><span><span class="ar">مين بيملك الكود والتصميم؟</span><span class="en">Who owns the code and the design?</span></span></summary><p><span><span class="ar">أنت. بعد اكتمال الدفع كل الملفات والكود ملكك، وأسلّمك الريبو أو الملفات كاملة.</span><span class="en">You do. Once payment is complete every file and line of code is yours, and I hand over the repo or the full files.</span></span></p></details><details><summary><span><span class="ar">بتشتغل مع عملاء برا مصر؟</span><span class="en">Do you work with clients outside Egypt?</span></span></summary><p><span><span class="ar">أيوه، اشتغلت مع عميل في السعودية. الشغل بالعربي أو الإنجليزي، والاجتماعات على واتساب، والدفع بالدولار.</span><span class="en">Yes, I worked with a client in Saudi Arabia. Work happens in Arabic or English, meetings on WhatsApp, and payment in USD.</span></span></p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap cta-in">
+      <div>
+        <h2><span><span class="ar">محتاج تعرف السعر النهائي لمشروعك؟</span><span class="en">Need the final price for your project?</span></span></h2>
+        <p><span><span class="ar">ابعتلي التفاصيل وأرد خلال ٢٤ ساعة بعرض سعر وموعد تسليم مكتوب.</span><span class="en">Send the details and I reply within 24 hours with a quote and a written delivery date.</span></span></p>
+      </div>
+      <a class="btn btn-dark" href="https://wa.me/201147729020" data-wa data-wa-ar="مرحباً أحمد، شفت البورتفوليو وعايز أعرف سعر مشروع: " data-wa-en="Hi Ahmed, I saw your portfolio and I'd like a quote for: " target="_blank" rel="noopener"><span><span class="ar">كلّمني على واتساب</span><span class="en">WhatsApp me</span></span></a>
+    </div>
+  </section>
+</main>
+    <footer class="site-foot">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <a class="brand" href="index.html">
+              <span class="brand-mark" aria-hidden="true"><img src="assets/mark-ink.svg" alt="" width="20" height="20"></span>
+              <span class="brand-name"><b><span><span class="ar">أحمد حسن</span><span class="en">Ahmed Hassan</span></span></b><i><span><span class="ar">مطوّر واجهات أمامية</span><span class="en">Front-end developer</span></span></i></span>
+            </a>
+            <p class="foot-about"><span><span class="ar">مواقع ومتاجر وأدوات ويب بالعربي والإنجليزي، مكتوبة بالكود من الصفر.</span><span class="en">Websites, stores and web tools in Arabic and English, written from scratch.</span></span></p>
+          </div>
+          <div class="foot-col">
+            <h4><span><span class="ar">الخدمات</span><span class="en">Services</span></span></h4>
+            <a href="store.html"><span><span class="ar">متجر إلكتروني</span><span class="en">Online store</span></span></a><a href="business.html"><span><span class="ar">موقع شركة</span><span class="en">Company site</span></span></a><a href="landing.html"><span><span class="ar">صفحة هبوط</span><span class="en">Landing page</span></span></a><a href="portfolio.html"><span><span class="ar">موقع بورتفوليو</span><span class="en">Portfolio site</span></span></a><a href="design.html"><span><span class="ar">من التصميم للكود</span><span class="en">Design to code</span></span></a>
+          </div>
+          <div class="foot-col">
+            <h4><span><span class="ar">الموقع</span><span class="en">Site</span></span></h4>
+            <a href="work.html"><span><span class="ar">أعمالي</span><span class="en">Work</span></span></a>
+            <a href="about.html"><span><span class="ar">عني</span><span class="en">About</span></span></a>
+            <a href="contact.html"><span><span class="ar">تواصل</span><span class="en">Contact</span></span></a>
+            <a href="youtube.html"><span><span class="ar">يوتيوب</span><span class="en">YouTube</span></span></a>
+          </div>
+          <div class="foot-col">
+            <h4><span><span class="ar">تواصل</span><span class="en">Contact</span></span></h4>
+            <a href="https://wa.me/201147729020" data-wa data-wa-ar="مرحباً أحمد، شفت البورتفوليو وعايز أعرف سعر مشروع: " data-wa-en="Hi Ahmed, I saw your portfolio and I'd like a quote for: " target="_blank" rel="noopener">WhatsApp</a>
+            <a href="mailto:ahmed.hassan.dev77@gmail.com">ahmed.hassan.dev77@gmail.com</a>
+            <a href="https://mostaql.com/u/Ahmed_Hassan_CZ" target="_blank" rel="noopener">Mostaql</a>
+            <a href="https://github.com/AhmedHassanHamed" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
-      </section>
-    </main>
-
-    <!-- ===== الفوتر ===== -->
-    <footer>
-      <p>
-        &copy; <span id="year">2026</span>
-        <span data-i18n="foot">Ahmed Hassan. All rights reserved.</span>
-      </p>
+        <div class="foot-bottom">
+          <span>© 2026 Ahmed Hassan</span>
+          <span><span><span class="ar">مبني بالكود: HTML، CSS، JavaScript</span><span class="en">Built by hand: HTML, CSS, JavaScript</span></span></span>
+        </div>
+      </div>
     </footer>
-    <!-- ===== زرار واتساب العائم (رابطه بيتظبط من pricing.js) ===== -->
-    <a
-      class="wa-float"
-      id="waFloat"
-      href="https://wa.me/201147729020"
-      target="_blank"
-      rel="noopener"
-    >
-      <img src="imgs1/WhatsApp.jpeg" alt="" width="44" height="44" />
-      <span data-i18n="waChat">Chat on WhatsApp</span>
-    </a>
-    <!-- ===== زرار الطلوع لفوق: يظهر بعد النزول شوية، وعلى الجانب المقابل لزرار واتساب ===== -->
-    <a class="to-top" id="toTop" href="#top">
-      <svg
-        viewBox="0 0 24 24"
-        width="22"
-        height="22"
-        aria-hidden="true"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M12 19V5M5 12l7-7 7 7" />
-      </svg>
-      <span class="sr-only" data-i18n="toTop">Back to top</span>
-    </a>
+    <script src="assets/site.js"></script>
   </body>
 </html>

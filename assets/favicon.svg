@@ -1,5 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ahmed Hassan">
-  <rect width="64" height="64" rx="16" fill="#0f5f52"/>
-  <path d="M20 44 32 20l12 24h-6.6l-1.9-4h-7l-1.9 4H20zm10.1-8.8h3.8L32 30.4l-1.9 4.8z" fill="#ffffff"/>
-  <circle cx="47" cy="19" r="4" fill="#7fd8c4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" role="img" aria-label="Ahmed Hassan" width="60" height="60">
+  <g fill="none" stroke="#f5b301" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 54 L18.5 34 L30 8 L41.5 34 L53 54"/>
+    <path d="M18.5 34 H41.5"/>
+  </g>
+  <g fill="#f5b301">
+    <circle cx="30" cy="8" r="7"/>
+    <circle cx="18.5" cy="34" r="6"/>
+    <circle cx="41.5" cy="34" r="6"/>
+    <circle cx="7" cy="54" r="6.8"/>
+    <circle cx="53" cy="54" r="6.8"/>
+  </g>
 </svg>
