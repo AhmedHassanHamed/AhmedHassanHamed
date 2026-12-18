@@ -312,7 +312,7 @@ h1,h2,h3,p{margin:0}
   .hero-foot{flex-direction:column;align-items:flex-start;gap:18px}
   .card{position:relative;height:auto;min-height:0;padding-block:clamp(8px,1.6vh,18px)}
   .card-shell{transform:none;padding:16px;border-radius:18px}
-  .card-grid{grid-template-columns:1fr;gap:18px}
+  .card-grid,.card:nth-child(2n) .card-grid{grid-template-columns:1fr;gap:18px}
   .card-media{aspect-ratio:16/10;clip-path:none}
     .card:nth-child(2n) .card-media{order:0}
   .card-idx{font-size:11px}
