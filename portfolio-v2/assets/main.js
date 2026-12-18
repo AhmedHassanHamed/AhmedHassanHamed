@@ -4,7 +4,10 @@
 
   var doc = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var smallScreen = window.matchMedia('(max-width: 880px)').matches;
+  var fine = window.matchMedia('(pointer:fine)').matches;
+  var small = window.matchMedia('(max-width: 900px)').matches;
+
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
 
   /* ---------- تقسيم النص لكلمات ---------- */
   var wordBlocks = [];
@@ -22,122 +25,128 @@
     });
     wordBlocks.push({ el: block, spans: spans, last: -1 });
   });
-
   if (reduce) {
     document.querySelectorAll('.w').forEach(function (w) { w.classList.add('on'); w.style.opacity = 1; });
   }
 
-  /* ---------- ظهور العناصر ---------- */
-  var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+  /* ---------- عناصر الصفحة ---------- */
+  var bar = document.querySelector('.progress i');
+  var topBar = document.querySelector('.top');
+  var heroStage = document.querySelector('.hero-stage');
+  var heroEl = document.querySelector('.hero');
+  var statementBg = document.querySelector('.statement-bg');
+  var workEl = document.querySelector('.work');
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('[data-scene]'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('[data-tilt]'));
+
+  var sceneData = [];
+  var heroH = 0;
+
+  function measure() {
+    heroH = heroEl ? heroEl.offsetHeight : 800;
+    var base = scenes.length ? scenes[0].getBoundingClientRect().top + window.pageYOffset : 0;
+    sceneData = scenes.map(function (el, i) {
+      return { el: el, top: base + i * el.offsetHeight, last: -1 };
+    });
+  }
+
+  /* ---------- الماوس: عمق في الهيرو ---------- */
+  if (fine && !reduce && heroStage) {
+    var mx = 0, my = 0, ticking = false;
+    window.addEventListener('pointermove', function (e) {
+      mx = (e.clientX / window.innerWidth) * 2 - 1;
+      my = (e.clientY / window.innerHeight) * 2 - 1;
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          heroStage.style.setProperty('--mx', mx.toFixed(3));
+          heroStage.style.setProperty('--my', my.toFixed(3));
+          ticking = false;
+        });
+      }
+    }, { passive: true });
+  }
+
+  /* ---------- ميل كروت الخدمات ---------- */
+  if (fine && !reduce) {
+    cards.forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        var tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        var ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        card.style.setProperty('--tx', (tx * 5).toFixed(2));
+        card.style.setProperty('--ty', (-ty * 5).toFixed(2));
+      }, { passive: true });
+      card.addEventListener('pointerleave', function () {
+        card.style.setProperty('--tx', 0);
+        card.style.setProperty('--ty', 0);
+      });
+    });
+  }
+
+  /* ---------- ظهور كروت الخدمات ---------- */
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('in');
-          io.unobserve(e.target);
-        }
+        if (e.isIntersecting) { e.target.style.setProperty('--in', 1); io.unobserve(e.target); }
       });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
-    revealEls.forEach(function (el) { io.observe(el); });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.15 });
+    cards.forEach(function (c) { io.observe(c); });
   } else {
-    revealEls.forEach(function (el) { el.classList.add('in'); });
+    cards.forEach(function (c) { c.style.setProperty('--in', 1); });
   }
 
-  /* ---------- عناصر الحركة ---------- */
-  var topBar = document.querySelector('.top');
-  var bar = document.querySelector('.progress i');
-  var hero = document.querySelector('.hero');
-  var heroGlow = document.querySelector('.hero-glow');
-  var heroTitle = document.querySelector('.hero-title');
-  var heroSub = document.querySelector('.hero-sub');
-  var heroFoot = document.querySelector('.hero-foot');
-  var drifts = Array.prototype.slice.call(document.querySelectorAll('[data-drift]'));
-  var cards = Array.prototype.slice.call(document.querySelectorAll('[data-card]'));
-  var cardsWrap = document.querySelector('.cards');
-
-  var cardData = [];
-  var docH = 1;
-
-  function measure() {
-    docH = Math.max(1, doc.scrollHeight - window.innerHeight);
-    var wrapTop = cardsWrap ? cardsWrap.getBoundingClientRect().top + window.pageYOffset : 0;
-    cardData = cards.map(function (card) {
-      return {
-        el: card,
-        media: card.querySelector('.card-media'),
-        ghost: card.querySelector('.card-ghost'),
-        top: wrapTop + card.offsetTop,
-        lastP: -1,
-        lastS: -1
-      };
-    });
-  }
-
-  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
-
+  /* ---------- الحلقة الرئيسية ---------- */
   function frame() {
     var y = window.pageYOffset || doc.scrollTop;
     var vh = window.innerHeight;
+    var docH = Math.max(1, doc.scrollHeight - vh);
 
     if (bar) bar.style.transform = 'scaleX(' + clamp(y / docH, 0, 1) + ')';
-    if (topBar) topBar.classList.toggle('scrolled', y > 40);
 
-    /* هيرو: يتزحزح ويخف مع النزول */
-    if (hero && !smallScreen) {
-      var hp = clamp(y / (vh * 0.9), 0, 1);
-      if (heroTitle) heroTitle.style.transform = 'translate3d(0,' + (hp * 90) + 'px,0)';
-      if (heroSub) { heroSub.style.transform = 'translate3d(0,' + (hp * 60) + 'px,0)'; heroSub.style.opacity = String(1 - hp * 0.9); }
-      if (heroFoot) { heroFoot.style.transform = 'translate3d(0,' + (hp * 40) + 'px,0)'; heroFoot.style.opacity = String(1 - hp); }
-      if (heroGlow) heroGlow.style.setProperty('--gy', (hp * -120) + 'px');
-    }
-
-    /* انزلاق العناصر الكبيرة أفقياً */
-    drifts.forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      var p = clamp((vh - r.top) / (vh + r.height), 0, 1);
-      var range = parseFloat(el.getAttribute('data-drift')) || 12;
-      el.style.setProperty('--gx', ((p - 0.5) * range * 2).toFixed(2) + '%');
-    });
-
-    /* كروت الشغل */
-    for (var i = 0; i < cardData.length; i++) {
-      var d = cardData[i];
-      var enter = clamp((y + vh - d.top) / (vh * 0.85), 0, 1);
-      var p = enter;
-
-      if (d.media && p !== d.lastP) {
-        d.media.style.setProperty('--p', p.toFixed(3));
-        d.media.style.setProperty('--ms', (1.1 - 0.1 * p).toFixed(3));
-        d.lastP = p;
-      }
-
-      /* تكديس: الكارت اللي بعده يغطّي ويفضل اللي قبله يصغر شوية */
-      var s = 1;
-      if (!smallScreen && i < cardData.length - 1) {
-        var next = cardData[i + 1];
-        var over = clamp((y + vh - next.top) / vh, 0, 1);
-        s = 1 - 0.055 * over;
-      }
-      if (!smallScreen && Math.abs(s - d.lastS) > 0.002) {
-        d.el.querySelector('.card-shell').style.setProperty('--s', s.toFixed(3));
-        d.lastS = s;
+    if (topBar) {
+      topBar.classList.toggle('scrolled', y > 40);
+      if (workEl) {
+        var wr = workEl.getBoundingClientRect();
+        topBar.classList.toggle('on-dark', wr.top <= 58 && wr.bottom > 58);
       }
     }
 
-    /* تلوين الكلمات مع السكرول */
+    /* الهيرو: العناصر بتطلع ناحية الكاميرا */
+    if (heroStage) {
+      var hp = clamp(y / (heroH * 0.8), 0, 1);
+      heroStage.style.setProperty('--p', hp.toFixed(3));
+    }
+    if (statementBg) {
+      var sr = statementBg.getBoundingClientRect();
+      var sp = clamp((vh - sr.top) / (vh + sr.height), 0, 1);
+      statementBg.style.setProperty('--py', ((sp - 0.5) * 90).toFixed(1) + 'px');
+    }
+
+    /* مشاهد الأعمال */
+    for (var i = 0; i < sceneData.length; i++) {
+      var d = sceneData[i];
+      var p = clamp((y - (d.top - vh * 0.1)) / (vh * 0.85), 0, 1);
+      if (Math.abs(p - d.last) > 0.002) {
+        d.el.style.setProperty('--p', p.toFixed(3));
+        d.last = p;
+      }
+    }
+
+    /* تلوين الكلمات */
     for (var j = 0; j < wordBlocks.length; j++) {
       var b = wordBlocks[j];
-      var r2 = b.el.getBoundingClientRect();
-      var bp = clamp((vh * 0.86 - r2.top) / (r2.height + vh * 0.42), 0, 1);
+      var r = b.el.getBoundingClientRect();
+      var bp = clamp((vh * 0.88 - r.top) / (r.height + vh * 0.4), 0, 1);
       if (Math.abs(bp - b.last) < 0.004) continue;
       b.last = bp;
       var n = b.spans.length;
       for (var k = 0; k < n; k++) {
         var v = clamp((bp * (n + 2) - k) / 2, 0, 1);
-        var sp = b.spans[k];
-        if (v > 0.5) { if (!sp.classList.contains('on')) sp.classList.add('on'); }
-        else if (sp.classList.contains('on')) sp.classList.remove('on');
-        sp.style.opacity = v > 0 ? (0.12 + 0.88 * v).toFixed(2) : '';
+        var sp2 = b.spans[k];
+        if (v > 0.5) { if (!sp2.classList.contains('on')) sp2.classList.add('on'); }
+        else if (sp2.classList.contains('on')) sp2.classList.remove('on');
+        sp2.style.opacity = v > 0 ? (0.14 + 0.86 * v).toFixed(2) : '';
       }
     }
 
@@ -146,7 +155,7 @@
 
   var raf = null;
 
-  /* ---------- حماية الأداء: لو الجهاز تعبان، الحركة تهدى ---------- */
+  /* ---------- حماية الأداء ---------- */
   function perfCheck() {
     var frames = 0, start = 0, slow = 0;
     function tick(t) {
@@ -162,24 +171,19 @@
 
   function start() {
     measure();
-    if (!reduce) {
-      raf = window.requestAnimationFrame(frame);
-      perfCheck();
-    } else if (bar) {
-      bar.style.transform = 'scaleX(0)';
-    }
+    if (!reduce) { raf = window.requestAnimationFrame(frame); perfCheck(); }
+    else if (bar) { bar.style.transform = 'scaleX(0)'; }
   }
 
   var rt;
   window.addEventListener('resize', function () {
     clearTimeout(rt);
-    rt = setTimeout(function () { smallScreen = window.matchMedia('(max-width: 880px)').matches; measure(); }, 160);
+    rt = setTimeout(function () {
+      small = window.matchMedia('(max-width: 900px)').matches;
+      measure();
+    }, 150);
   });
-
-  window.addEventListener('load', function () {
-    measure();
-    window.setTimeout(measure, 900); /* بعد تحميل الخطوط والصور */
-  });
+  window.addEventListener('load', function () { measure(); window.setTimeout(measure, 900); });
 
   start();
 })();
