@@ -136,8 +136,14 @@
       close: "اقفل",
       langBtn: "EN",
       hello:
-        "أهلاً، أنا مساعد أحمد. أحمد بيبني مواقع ومتاجر وأنظمة للحضانات والعيادات والمحلات.",
-      q1: "عايز نبني إيه؟",
+        "أهلاً بيك. أنا مساعد أحمد حسن — بيبني مواقع ومتاجر وأنظمة إدارة بتشتغل فعلًا، وبيقدر يقولك السعر التقريبي من أول محادثة.",
+      nudges: [
+        "خلينا نتقدّم خطوة: قولي نوع شغلك في سطر، وأنا أقولك أنسب حاجة ليه وسعرها التقريبي.",
+        "أحسن حاجة نفعلها دلوقتي: ابعتلي فكرة مشروعك في سطر واحد، وأنا أرد عليك بالتفاصيل والمدة.",
+        "لو تحب نبدأ من هنا: شغلك إيه؟ وأنا أوصلك للسعر والخطوة اللي بعدها.",
+        "عايز رقم تقريبي؟ قولي نوع الشغل بس، وأنا أقولك السعر المنشور والمدة.",
+      ],
+      q1: "احكيلي عن شغلك أو المشروع اللي في دماغك، وأنا أوصلك للسعر والخطوة اللي بعدها.",
       types: [
         ["store", "متجر أونلاين"],
         ["landing", "صفحة لاندنج"],
@@ -329,8 +335,14 @@
       close: "Close",
       langBtn: "AR",
       hello:
-        "Hi, I'm Ahmed's assistant. Ahmed builds websites, stores and systems for nurseries, clinics and shops.",
-      q1: "What would you like to build?",
+        "Hi. I'm Ahmed Hassan's assistant — he builds websites, stores and management systems that actually run the business, and I can give you a realistic starting price right here.",
+      nudges: [
+        "Let's move forward: tell me your business in one line and I'll give you the closest fit and its rough price.",
+        "The fastest next step: describe your project in a sentence and I'll come back with details and timing.",
+        "If you like, start here: what's your business? I'll take you to the price and the next step.",
+        "Want a number? Just tell me the type of work and I'll give you the published starting price and timeline.",
+      ],
+      q1: "Tell me about your business or the project in your head, and I will get you to a price and the next step.",
       types: [
         ["store", "Online store"],
         ["landing", "Landing page"],
@@ -707,7 +719,12 @@
     const m = el("p", "pa-msg " + (who || "bot"));
     msgs.appendChild(m);
     scrollDown();
+    if (!silent && (who || "bot") === "bot" && typeof saidBefore === "function" && saidBefore(text)) {
+      const alt = typeof nextNudge === "function" ? nextNudge() : "";
+      if (alt && !saidBefore(alt)) text = alt;
+    }
     if (!silent) {
+      if ((who || "bot") === "bot" && typeof markSaid === "function") markSaid(text);
       S.log = (S.log || []).concat([{ who: who || "bot", html: text }]);
       save();
     }
@@ -1062,7 +1079,7 @@
     ["support", ["تعديل", "أعدل", "اعدل", "أعدّل", "صيانة", "أصلح", "اصلح", "تصليح", "fix", "maintain", "maintenance", "support", "عندي موقع", "موقع موجود", "موقع شغال", "موقع قديم"]],
     ["store", ["متجر", "ستور", "شوب", "store", "shop", "e-commerce", "ecommerce", "سلة", "cart", "طلبات أونلاين", "بيع منتجات"]],
     ["system", ["نظام", "سيستم", "system", "لوحة تحكم", "داشبورد", "dashboard", "إدارة", "ادارة", "حضور", "attendance", "مخزون", "inventory", "crm", "فواتير"]],
-    ["other", ["شابكة", "شبكة", "منصة", "platform", "تطبيق", "app"]],
+    ["other", ["شابكة", "شبكة", "منصة", "platform"]],
     ["landing", ["لاندنج", "لاندينج", "landing", "صفحة", "صفحه", "page", "موقع", "سايت", "site", "website", "ويب سايت", "web"]],
   ];
   const UNSURE_WORDS = ["مش متأكد", "مش متاكد", "مش متأكدة", "مش عارف", "مش عارفه", "مش عارفة", "محتار", "مش فاهم", "not sure", "dont know", "don't know", "no idea", "no clue"];
@@ -1240,7 +1257,15 @@
     if (!llmEnabled()) return Promise.resolve(null);
     const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
     const timer = setTimeout(function () { if (ctl) ctl.abort(); }, CFG.llm.timeout || 6000);
-    const messages = (S.history || []).slice(-8).concat([{ role: "user", content: text }]);
+    const coach =
+      "تعليمات الرد: ابدأ بمعلومة مفيدة أو مثال من شغل أحمد، وبعدها سؤال واحد قصير بس. " +
+      "ممنوع تكرار أي جملة قلتها قبل كده في المحادثة. لو مش عارف حاجة قولها بصراحة واقترح واتساب. " +
+      "مصري بسيط وواثق بدون حشو. ممنوع تخترع أسعار أو مواعيد. " +
+      "الأسعار المنشورة: لاندنج من 2500، متجر من 6500، نظام من 15000، صيانة 150/ساعة. " +
+      "لو الزائر سأل عن حاجة برّه شغله قول إنها مش تخصصه.";
+    const messages = [{ role: "user", content: coach }]
+      .concat((S.history || []).slice(-8))
+      .concat([{ role: "user", content: text }]);
     return fetch(CFG.llm.url, {
       method: "POST",
       headers: Object.assign(
@@ -1294,6 +1319,108 @@
     });
   }
 
+  /* ===== 9د. معرفة المساعد: كل رد يبدأ بمعلومة، وبعده سؤال واحد ===== */
+  const KB = {
+    services: {
+      ar: ["أحمد بيبني أربع حاجات: صفحة لاندنج بتشرح عرضك وتخلي العميل يكلمك، متجر بيستقبل طلبات على واتساب، نظام إدارة للحضانات والعيادات والمحلات، وصيانة لموقع شغّال بالفعل.", "ومعاهم مواقع شخصية وواجهات عربي/إنجليزي. أنهي واحدة أقرب لشغلك؟"],
+      en: ["Ahmed builds four things: landing pages that turn visitors into calls, stores that take orders on WhatsApp, management systems for nurseries, clinics and shops, and maintenance for a live site.", "Plus personal sites and Arabic/English interfaces. Which one is closest to your work?"],
+    },
+    prices: {
+      ar: ["الأسعار المنشورة: صفحة لاندنج تبدأ من 2,500 ج، متجر من 6,500 ج، نظام إدارة من 15,000 ج، والصيانة 150 ج/ساعة.", "الموقع الشخصي سعره بيتحدد حسب حجمه، وأي رقم نهائي بيتكتب في عرض قبل أي دفع. تحب أعرفك على نوع معين؟"],
+      en: ["Published prices: a landing page starts at EGP 2,500, a store at 6,500, a management system at 15,000, and support is EGP 150/hour.", "A personal site is priced by its size, and the final number always comes in a written quote before any payment. Want the figure for a specific type?"],
+    },
+    works: { ar: ["دي أعمال حقيقية تقدر تفتحها وتجربها بنفسك:"], en: ["These are real projects you can open and try yourself:"] },
+    why: {
+      ar: ["تلات حاجات بتفرّق: كل مشروع بيتصمم من الصفر على مقاس صاحب الشغل مش قالب، والتسليم بلغتين وموبايل أول، والسعر بيتكتب قبل ما نبدأ فمفيش مفاجآت.", "وكمان التعديلين الأولين بعد التسليم مجانيين. تحب تشوف مثال قريب من شغلك؟"],
+      en: ["Three things make the difference: every project is designed from scratch around the owner's business, not a template; delivery is bilingual and mobile-first; and the price is written down before work starts.", "The first two revision rounds after handover are free too. Want an example close to your work?"],
+    },
+    time: { ar: ["المدة التقريبية: صفحة لاندنج ٣–٥ أيام، متجر ٥–٧ أيام، والنظام بيتحدد في العرض حسب الحجم."], en: ["Typical delivery: a landing page 3–5 days, a store 5–7 days, and a system is set in the quote depending on scope."] },
+    pay: { ar: ["الدفع ٥٠٪ مقدم والباقي عند التسليم — إنستاباي أو فودافون كاش أو تحويل بنكي، وبره مصر باي بال أو بايونير بعد الاتفاق."], en: ["50% up front and the rest on delivery — InstaPay, Vodafone Cash or bank transfer; outside Egypt PayPal or Payoneer, agreed first."] },
+    contact: { ar: ["أحمد على واتساب: +20 114 772 9020، وبيرد عادة في أقل من ٢٤ ساعة. تحب تسيبه اسمك ورقمك هنا وأنا أبلغه؟"], en: ["Ahmed is on WhatsApp: +20 114 772 9020, usually replying within 24 hours. Want to leave your name and number here and I'll pass it on?"] },
+    problem: {
+      ar: ["لو الموقع واقف أو بطيء أو حاجة فيه باظت، أحمد بيعمل صيانة وإصلاح بـ150 ج/ساعة (أقل من ساعة بتتحسب ساعة)، وبيصلّح السبب مش العَرَض بس.", "قولي إيه اللي بيحصل بالظبط: الصفحة مش بتفتح، ولا الطلبات مش واصلة، ولا الشكل باظ على الموبايل؟"],
+      en: ["If the site is down, slow, or something broke, Ahmed does maintenance at EGP 150/hour (one-hour minimum), and fixes the cause, not just the symptom.", "Tell me what's happening exactly: the page won't open, orders aren't arriving, or the layout broke on mobile?"],
+    },
+    need: {
+      ar: ["تمام، فهمت إنك محتاج حل لشغلانة معينة. أحمد بيغطي أغلب اللي بيحتاجه صاحب شغل صغير: صفحة بتشرح الخدمة، متجر بيستقبل طلبات، أو نظام بيمسك الحسابات والحضور.", "قولي شغلك إيه في سطر، وأنا أقولك أنسب حاجة ليه وسعرها التقريبي."],
+      en: ["Got it — you need a solution for a specific job. Ahmed covers most of what a small business needs: a page that explains the service, a store that takes orders, or a system that runs accounts and attendance.", "Tell me your business in one line and I'll tell you the closest fit and its rough price."],
+    },
+    canDo: {
+      ar: ["أيوه، ده من ضمن شغله: مواقع ومتاجر وأنظمة وواجهات، عربي وإنجليزي، وربط الطلبات على واتساب أو نموذج.", "قولي التفاصيل وأنا أقولك أقرب حاجة من أعماله ليك."],
+      en: ["Yes, that's within his work: sites, stores, systems and interfaces, Arabic and English, with orders wired to WhatsApp or a form.", "Tell me the details and I'll point you to the closest example of his work."],
+    },
+    cantDo: {
+      ar: ["الحاجات دي مش تخصص أحمد: إدارة إعلانات مدفوعة، تصوير، أو هوية بصرية كاملة من الصفر. اللي بيعمله إنه يبني الموقع أو المتجر أو النظام نفسه ويظبط أساسيات الظهور عليه.", "لو مشروعك محتاج حاجة من دول، قولي وأنا أقولك إيه اللي يقدر يعمله بالظبط."],
+      en: ["Those aren't Ahmed's specialty: paid ads, photography, or a full brand identity from scratch. What he does is build the site, store or system itself and set up the basics on it.", "If your project needs one of those, tell me and I'll say exactly what he can do."],
+    },
+    who: {
+      ar: ["أحمد حسن، مطوّر واجهات أمامية من الجيزة. بيبني صفحات لاندنج ومتاجر وأنظمة إدارة بالعربي والإنجليزي، وبيشتغل مع عملاء على مستقل وخمسات ونفذلي كمان."],
+      en: ["Ahmed Hassan, a front-end developer from Giza. He builds landing pages, stores and management systems in Arabic and English, and works with clients on Mostaql, Khamsat and Nafezly too."],
+    },
+  };
+
+  const TOPIC_WORDS = [
+    ["problem", ["مشكلة", "مش شغال", "واقف", "بطيء", "بطئ", "عطل", "باظ", "مش بيفتح", "error", "bug", "broken", "down", "حل ليها", "اصلح", "أصلح", "تصليح"]],
+    ["prices", ["بكام", "بكم", "السعر", "سعر", "أسعار", "اسعار", "تكلفة", "كام", "price", "pricing", "cost", "how much", "ميزانية", "budget"]],
+    ["works", ["أعمالك", "اعمالك", "أعمال", "اعمال", "أمثلة", "امثلة", "نماذج", "بورتفوليو", "portfolio", "examples", "لينك", "link"]],
+    ["why", ["ليه أختار", "ليه اختار", "إيه اللي يفرق", "ايه اللي يفرق", "مميزات", "why you", "why choose", "أحسن من", "احسن من"]],
+    ["time", ["مدة", "امتى", "إمتى", "تسليم", "how long", "timeline"]],
+    ["pay", ["دفع", "مقدم", "فودافون", "انستاباي", "إنستاباي", "تحويل", "deposit", "instapay"]],
+    ["contact", ["رقم", "واتساب", "whatsapp", "تواصل", "أكلمه", "اكلمه", "إيميل", "ايميل", "email", "contact"]],
+    ["services", ["بتعمل إيه", "بتعمل ايه", "اللي بتعمله", "خدماتك", "خدمات", "بتقدم إيه", "بتقدم ايه", "what do you do", "services", "إيه شغلك", "ايه شغلك", "شغلك إيه"]],
+    ["who", ["مين أحمد", "مين احمد", "مين حضرتك", "who is", "about ahmed"]],
+    ["cantDo", ["إعلانات", "اعلانات", "فيسبوك ادز", "سوشيال", "سيو", "seo", "تصوير", "لوجو", "شعار", "هوية بصرية", "ads", "تطبيق موبايل", "تطبيقات", "mobile app", "app store", "بلاي ستور"]],
+    ["canDo", ["تقدر تعمل", "ممكن تعمل", "تطبيق موبايل", "تعرف تعمل"]],
+    ["need", ["محتاج", "محتاجة", "عايز حل", "عاوز حل", "مش عارف أبدأ", "مش عارف ابدأ", "محتار"]],
+    ["thanks", ["شكرا", "شكرًا", "تسلم", "thanks", "thank you"]],
+  ];
+
+  function normText(t) { return String(t || "").replace(/[\u200f\u200e\s]+/g, " ").trim(); }
+  function saidBefore(line) {
+    const n = normText(line);
+    return (S.said || []).some(function (x) { return normText(x) === n; });
+  }
+  function markSaid(line) { S.said = (S.said || []).concat([String(line)]).slice(-60); save(); }
+  function detectTopics(text) {
+    const s = " " + normText(text).toLowerCase() + " ";
+    const out = [];
+    TOPIC_WORDS.forEach(function (pair) { if (pair[1].some(function (w) { return s.indexOf(w) > -1; })) out.push(pair[0]); });
+    return out;
+  }
+  function kbLines(topic, useLang) {
+    const entry = KB[topic];
+    if (!entry) return [];
+    const l = useLang || lang;
+    return (entry[l] || entry.ar || []).slice();
+  }
+  function freshLines(lines) { return lines.filter(function (l) { return !saidBefore(l); }); }
+  function nextNudge() {
+    const list = t().nudges || [];
+    for (let i = 0; i < list.length; i++) if (!saidBefore(list[i])) return list[i];
+    return list[0] || "";
+  }
+  function replyLang(text) {
+    const t = String(text || "");
+    const latin = (t.match(/[A-Za-z]/g) || []).length;
+    const arabic = (t.match(/[\u0600-\u06FF]/g) || []).length;
+    return latin > arabic ? "en" : "ar";
+  }
+
+  function answerTopic(topic, thenTypes, hint) {
+    const lines = freshLines(kbLines(topic, replyLang(hint)));
+    if (!lines.length) return say(nextNudge());
+    return say(lines).then(function () {
+      lines.forEach(markSaid);
+      if (topic === "works") {
+        const h = hint || "";
+        const guess = S.type || (/متجر|ستور|store|shop/i.test(h) ? "store" : /نظام|سيستم|حضانة|عيادة|system/i.test(h) ? "system" : /صفحة|لاندنج|landing/i.test(h) ? "landing" : "other");
+        (WORKS[guess] || WORKS.other).slice(0, 2).forEach(card);
+      }
+      if (thenTypes && !S.type) return offerTypes(t().typesPrompt);
+      reshowChips();
+    });
+  }
+
   function onUserText(text) {
     bubble(escapeHtml(text), "user");
     remember("user", text);
@@ -1306,10 +1433,36 @@
       return say(lang === "ar" ? "تمام، أحمد هيوصله طلبك. لو عندك حاجة تانية اسألني." : "Got it. Ahmed has your request. Ask me anything else.");
     }
 
-    // جملة طويلة وحرة ومن غير نوع واضح؟ سيبها للمساعد الذكي (لو متظبط)
-    const wordCount = text.trim().split(/\s+/).filter(Boolean).length;
     const crispType = hit && hit.id !== "unsure" && !hit.weak;
-    if (llmEnabled() && !crispType && !intents.size && wordCount >= 5) {
+    const wordCount = text.trim().split(/\s+/).filter(Boolean).length;
+    const topics = detectTopics(text);
+
+    // ٠) سؤال عن قدرة أو حاجة برّه تخصصه → رد صريح الأول
+    if (topics.indexOf("cantDo") > -1) return answerTopic("cantDo", false, text);
+    if (topics.indexOf("canDo") > -1) return answerTopic("canDo", false, text);
+
+    // ١) نوع شغل واضح (+ سعر/مدة في نفس الجملة) → نبدأ فورًا
+    if (crispType) {
+      const switching = S.type && S.type !== hit.id;
+      if (!S.type || switching || S.step === "confirm") {
+        const extra = new Set();
+        topics.forEach(function (x) {
+          if (x === "prices") extra.add("price");
+          if (x === "time") extra.add("time");
+        });
+        return startWithType(hit.id, extra, false);
+      }
+    }
+
+    // ٢) موضوع واضح → معلومة الأول، وبعدها سؤال واحد
+    const order = ["problem", "prices", "works", "why", "services", "cantDo", "canDo", "pay", "time", "contact", "who", "need", "thanks"];
+    const firstTopic = order.filter(function (k) { return topics.indexOf(k) > -1; })[0];
+    if (firstTopic) {
+      return answerTopic(firstTopic, false, text);
+    }
+
+    // ٣) كلام حر → المساعد الذكي
+    if (llmEnabled() && wordCount >= 3) {
       return llmFallback(text, S.step === "q" ? "q" : "start");
     }
 
@@ -1339,7 +1492,7 @@
     if (st === "start" || st === "q") return llmFallback(text, st);
     if (st === "review") return say(t().reviewHint);
     if (st === "confirm") return confirmType(S.pending || "landing");
-    return say(t().help);
+    return say(nextNudge());
   }
 
   function detect(text) {
