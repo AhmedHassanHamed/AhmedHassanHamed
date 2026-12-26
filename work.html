@@ -75,8 +75,10 @@
     <link rel="stylesheet" href="pricing.css" />
     <link rel="stylesheet" href="premium.css" />
     <link rel="stylesheet" href="luxe.css" />
+    <link rel="stylesheet" href="assistant.css" />
     <script src="script.js" defer></script>
     <script src="pricing.js" defer></script>
+    <script src="assistant.js" defer></script>
     <script src="pages.js" defer></script>
   </head>
 <body data-page="work">
@@ -125,6 +127,42 @@
             Real projects with live demos you can open and try.
           </p>
           <div id="cases"></div>
+        </div>
+      </section>
+      <!-- ===== الأسعار: نفس أرقام صفحة الخدمات، عشان الزائر يشوف السعر وهو بيتفرج على الأعمال ===== -->
+      <section class="sec alt" id="prices">
+        <div class="wrap">
+          <h2 data-i18n="pricesT">الأسعار</h2>
+          <p class="lead" data-i18n="pricesLead">
+            الأرقام اللي تحت نقطة بداية. السعر النهائي بيتكتب في عرض قبل أي دفع،
+            والتعديلين الأولين مجانيين.
+          </p>
+          <ul class="facts price-strip">
+            <li>
+              <b dir="ltr" data-i18n="prV1">2,500 ج</b>
+              <span data-i18n="prLanding">صفحة لاندنج من</span>
+            </li>
+            <li>
+              <b dir="ltr" data-i18n="prV2">6,500 ج</b>
+              <span data-i18n="prStore">متجر أونلاين من</span>
+            </li>
+            <li>
+              <b dir="ltr" data-i18n="prV3">15,000 ج</b>
+              <span data-i18n="prSystem">نظام إدارة من</span>
+            </li>
+            <li>
+              <b dir="ltr" data-i18n="prV4">150 ج/ساعة</b>
+              <span data-i18n="prSupport">صيانة وتعديل</span>
+            </li>
+          </ul>
+          <div class="xcta">
+            <a class="btn" href="services.html" data-i18n="prCta"
+              >شوف الباقات والتفاصيل</a
+            >
+            <button class="btn ghost" type="button" data-ask="other" data-i18n="prAsk">
+              مش عارف تختار؟ اسأل المساعد
+            </button>
+          </div>
         </div>
       </section>
       <section class="sec" id="reviews" hidden>

@@ -117,6 +117,19 @@ const T = {
     plansT: "Monthly plans",
     plansLead:
       "Once your site is live, a plan keeps it running and up to date without you chasing someone every time. Each plan shows what is included and what is quoted separately.",
+    pricesT: "Prices",
+    pricesLead:
+      "The numbers below are starting points. The final price comes in a written quote before any payment, and the first two revision rounds are free.",
+    prLanding: "Landing page from",
+    prStore: "Online store from",
+    prSystem: "Management system from",
+    prSupport: "Fixes and support",
+    prCta: "See plans and details",
+    prAsk: "Not sure what you need? Ask the assistant",
+    prV1: "2,500 EGP",
+    prV2: "6,500 EGP",
+    prV3: "15,000 EGP",
+    prV4: "150 EGP/hr",
     perMo: "/month",
     incL: "What's included",
     extL: "Quoted separately",
@@ -281,6 +294,19 @@ const T = {
     plansT: "باقات الاشتراك الشهري",
     plansLead:
       "بعد ما موقعك يطلع، الباقة بتخليه شغال ومحدّث من غير ما تدور على حد كل مرة. كل باقة مكتوب فيها إيه الداخل، وإيه اللي بفلوس لوحده.",
+    pricesT: "الأسعار",
+    pricesLead:
+      "الأرقام اللي تحت نقطة بداية. السعر النهائي بيتكتب في عرض قبل أي دفع، والتعديلين الأولين مجانيين.",
+    prLanding: "صفحة لاندنج من",
+    prStore: "متجر أونلاين من",
+    prSystem: "نظام إدارة من",
+    prSupport: "صيانة وتعديل",
+    prCta: "شوف الباقات والتفاصيل",
+    prAsk: "مش عارف تختار؟ اسأل المساعد",
+    prV1: "2,500 ج",
+    prV2: "6,500 ج",
+    prV3: "15,000 ج",
+    prV4: "150 ج/ساعة",
     perMo: "/شهر",
     incL: "الداخل في الباقة",
     extL: "بفلوس لوحده",
@@ -367,6 +393,7 @@ const T = {
 const PROJECTS = [
   {
     img: "project-shabaka.webp",
+    type: "other",
     live: "https://ahmedhassanhamed.github.io/shabaka/",
     label: "ahmedhassanhamed.github.io/shabaka",
     tag: { ar: "منصة كاملة", en: "Full platform" },
@@ -390,6 +417,7 @@ const PROJECTS = [
   },
   {
     img: "project-tanwir.webp",
+    type: "other",
     live: "https://ahmedhassanhamed.github.io/demos/tanwir/",
     label: "ahmedhassanhamed.github.io/demos/tanwir",
     tag: { ar: "منصة تخطيط", en: "Planning platform" },
@@ -413,6 +441,7 @@ const PROJECTS = [
   },
   {
     img: "project-cute-kids.webp",
+    type: "system",
     live: "https://ahmedhassanhamed.github.io/demos/cute-kids-system.html",
     label: "ahmedhassanhamed.github.io/demos/cute-kids-system",
     tag: { ar: "نظام إدارة", en: "Management system" },
@@ -436,6 +465,7 @@ const PROJECTS = [
   },
   {
     img: "project-store.webp",
+    type: "store",
     live: "https://ahmedhassanhamed.github.io/Shamaet-Nour-Store/",
     buy: "https://khamsat.com/programming/ecommerce-development-services/4490414-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%88%D8%A8%D8%B1%D9%85%D8%AC%D8%A9-%D9%88%D8%A7%D8%AC%D9%87%D8%A9-%D9%85%D8%AA%D8%AC%D8%B1-%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A-%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A-%D9%88%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
     tag: { ar: "متجر شغّال", en: "Live store" },
@@ -459,6 +489,7 @@ const PROJECTS = [
   },
   {
     img: "project-eshraq.webp",
+    type: "landing",
     live: "https://ahmedhassanhamed.github.io/demos/eshraq-optics.html",
     label: "ahmedhassanhamed.github.io/demos/eshraq-optics",
     tag: { ar: "نموذج تصميم", en: "Design mockup" },
@@ -482,6 +513,7 @@ const PROJECTS = [
   },
   {
     img: "project-abu-hussein.webp",
+    type: "store",
     live: "https://ahmedhassanhamed.github.io/demos/abu-hussein.html",
     label: "ahmedhassanhamed.github.io/demos/abu-hussein",
     tag: { ar: "نموذج تصميم", en: "Design mockup" },
@@ -505,6 +537,7 @@ const PROJECTS = [
   },
   {
     img: "project-cover.webp",
+    type: "other",
     live: "https://ahmedhassanhamed.github.io/Invoice_Generator/",
     buy: "https://khamsat.com/programming/custom-website-development/4472031-%D9%86%D8%B8%D8%A7%D9%85-%D9%81%D9%88%D8%A7%D8%AA%D9%8A%D8%B1-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A-%D8%B9%D8%B1%D8%A8%D9%8A-%D9%88%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A-%D9%85%D8%B9-%D9%85%D8%B4%D8%A7%D8%B1%D9%83%D8%A9-%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8-%D9%88%D9%88%D8%B6%D8%B9-%D9%84%D9%8A%D9%84%D9%8A",
     tag: { ar: "أداة جاهزة", en: "Web tool" },
@@ -528,6 +561,7 @@ const PROJECTS = [
   },
   {
     img: "project-cv.webp",
+    type: "portfolio",
     live: "https://ahmedhassanhamed.github.io/CV_Builder",
     buy: "https://khamsat.com/designing/resume-design/4474137-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%B3%D9%8A%D8%B1%D8%A9-%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9-%D8%AC%D8%A7%D9%87%D8%B2%D8%A9-%D9%84%D9%84%D8%A5%D8%B1%D8%B3%D8%A7%D9%84-%D8%A8%D8%B5%D9%8A%D8%BA%D8%A9-pdf",
     tag: { ar: "أداة جاهزة", en: "Web tool" },
@@ -551,6 +585,7 @@ const PROJECTS = [
   },
   {
     img: "project-expense.webp",
+    type: "other",
     live: "https://ahmedhassanhamed.github.io/expense-tracker/",
     buy: "https://khamsat.com/programming/custom-website-development/4477123-%D9%85%D9%88%D9%82%D8%B9-%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84-%D9%88%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%88%D9%81%D8%A7%D8%AA-%D8%A8%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A",
     tag: { ar: "أداة جاهزة", en: "Web tool" },
@@ -601,6 +636,7 @@ function renderProjects() {
         <div class="actions">
           <a class="btn" href="${p.live}" target="_blank" rel="noopener">${t.live}</a>
           ${p.buy ? `<a class="btn ghost" href="${p.buy}" target="_blank" rel="noopener">${t.buy}</a>` : ""}
+          <button class="btn ghost ask-like" type="button" data-ask="${p.type || "other"}">${lang === "ar" ? "عايز حاجة زي دي" : "I want something like this"}</button>
         </div>
       </div>
     </article>`;
@@ -691,6 +727,14 @@ document.addEventListener(
   "keydown",
   (e) => e.key === "Escape" && setMenu(false),
 );
+
+/* أي زرار فيه data-ask بيفتح مساعد الموقع على نوع الشغل ده */
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-ask]");
+  if (!b || !window.PortfolioAssistant) return;
+  e.preventDefault();
+  window.PortfolioAssistant.open({ type: b.dataset.ask });
+});
 
 $("#copyBtn").addEventListener("click", async () => {
   const status = $("#status");
