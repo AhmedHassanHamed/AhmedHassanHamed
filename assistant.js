@@ -42,7 +42,7 @@
   };
 
   /* ===== 3. أعمال مشابهة لكل نوع (من معرض الأعمال) ===== */
-  const BASE = "https://ahmedhassanhamed.github.io/AhmedHassanHamed/";
+  const BASE = "https://ahmedhassanhamed.github.io/";
   const WORKS = {
     store: [
       {
@@ -97,7 +97,7 @@
         img: "project-cv.webp",
         name: { ar: "منشئ السيرة الذاتية", en: "CV Builder" },
         tag: { ar: "7 قوالب · تصدير PDF وWord", en: "7 templates · PDF and Word export" },
-        url: BASE + "CV_Builder",
+        url: BASE + "CV_Builder/",
       },
     ],
     support: [
@@ -1000,6 +1000,34 @@
     });
   }
 
+  /* ===== 8ب. لينكات موثوقة: أي لينك مش في القايمة دي بيتشال من ردود المساعد ===== */
+  const SAFE_LINKS = [
+    "https://ahmedhassanhamed.github.io/",
+    "https://ahmedhassanhamed.github.io/AhmedHassanHamed/",
+    "https://ahmedhassanhamed.github.io/AhmedHassanHamed/work.html",
+    "https://ahmedhassanhamed.github.io/AhmedHassanHamed/services.html",
+    "https://ahmedhassanhamed.github.io/AhmedHassanHamed/contact.html",
+    "https://ahmedhassanhamed.github.io/AhmedHassanHamed/about.html",
+    "https://ahmedhassanhamed.github.io/shabaka/",
+    "https://ahmedhassanhamed.github.io/demos/abu-hussein.html",
+    "https://ahmedhassanhamed.github.io/demos/eshraq-optics.html",
+    "https://ahmedhassanhamed.github.io/demos/cute-kids-system.html",
+    "https://ahmedhassanhamed.github.io/demos/tanwir/",
+    "https://ahmedhassanhamed.github.io/Shamaet-Nour-Store/",
+    "https://ahmedhassanhamed.github.io/CV_Builder/",
+    "https://wa.me/201147729020",
+  ];
+
+  function sanitizeLinks(html) {
+    return String(html).replace(/https?:\/\/[^\s"'<>)]+/g, function (u) {
+      const clean = u.replace(/[.,،؛;]+$/, "");
+      const ok = SAFE_LINKS.some(function (x) {
+        return clean === x || clean === x.replace(/\/$/, "");
+      });
+      return ok ? u : "";
+    });
+  }
+
   /* ===== 9. فهم الكلام الحر والرد عليه ===== */
   const TYPE_WORDS = [
     ["portfolio", ["موقع شخصي", "سايت شخصي", "بورتفوليو", "بورتفولیو", "portfolio", "personal site", "personal website", "سيرة ذاتية", "سيرتي الذاتية", "cv", "resume"]],
@@ -1219,7 +1247,7 @@
       busy = false;
       if (!res) return st === "start" ? offerTypes(t().noUnderstand) : say(t().help);
       remember("assistant", res.reply);
-      return say(escapeHtml(res.reply)).then(function () {
+      return say(sanitizeLinks(escapeHtml(res.reply))).then(function () {
         if (res.type && S.type !== res.type) {
           S.type = res.type;
           S.answers = [];
