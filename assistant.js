@@ -1353,6 +1353,14 @@
       ar: ["الحاجات دي مش تخصص أحمد: إدارة إعلانات مدفوعة، تصوير، أو هوية بصرية كاملة من الصفر. اللي بيعمله إنه يبني الموقع أو المتجر أو النظام نفسه ويظبط أساسيات الظهور عليه.", "لو مشروعك محتاج حاجة من دول، قولي وأنا أقولك إيه اللي يقدر يعمله بالظبط."],
       en: ["Those aren't Ahmed's specialty: paid ads, photography, or a full brand identity from scratch. What he does is build the site, store or system itself and set up the basics on it.", "If your project needs one of those, tell me and I'll say exactly what he can do."],
     },
+    mobileApp: {
+      ar: ["أحمد بيبني مواقع ومتاجر وأنظمة بتشتغل على الموبايل زي التطبيق (تفتح من المتصفح وتتثبت على الشاشة)، لكن تطبيق أصلي على App Store أو Play Store مش تخصصه.", "لو اللي محتاجه إن العميل يطلب من الموبايل بسهولة، المتجر أو اللاندنج بيغطي ده. تحب أقولك التفاصيل؟"],
+      en: ["Ahmed builds sites, stores and systems that work on mobile like an app — open in the browser and add to the home screen — but a native app on the App Store or Play Store isn't his specialty.", "If what you need is customers ordering easily from their phone, a store or a landing page covers that. Want the details?"],
+    },
+    big: {
+      ar: ["حاجة بحجم أمازون محتاجة فريق وميزانية كبيرة ودفع وشحن ومخازن — مش شغل فرد واحد. اللي أحمد بيعمله هو متجر كامل لشغل صغير أو متوسط: منتجات وأسعار وسلة وطلب على واتساب.", "لو شغلك لسه بيبدأ، ده أنسب وأرخص بكتير. تحب أقولك السعر والمدة؟"],
+      en: ["Something the size of Amazon needs a team, a big budget, payments, shipping and warehouses — not one developer. What Ahmed builds is a complete store for a small or mid-size business: products, prices, cart and WhatsApp ordering.", "If your business is still starting, that's far better value. Want the price and timeline?"],
+    },
     who: {
       ar: ["أحمد حسن، مطوّر واجهات أمامية من الجيزة. بيبني صفحات لاندنج ومتاجر وأنظمة إدارة بالعربي والإنجليزي، وبيشتغل مع عملاء على مستقل وخمسات ونفذلي كمان."],
       en: ["Ahmed Hassan, a front-end developer from Giza. He builds landing pages, stores and management systems in Arabic and English, and works with clients on Mostaql, Khamsat and Nafezly too."],
@@ -1369,7 +1377,9 @@
     ["contact", ["رقم", "واتساب", "whatsapp", "تواصل", "أكلمه", "اكلمه", "إيميل", "ايميل", "email", "contact"]],
     ["services", ["بتعمل إيه", "بتعمل ايه", "اللي بتعمله", "خدماتك", "خدمات", "بتقدم إيه", "بتقدم ايه", "what do you do", "services", "إيه شغلك", "ايه شغلك", "شغلك إيه"]],
     ["who", ["مين أحمد", "مين احمد", "مين حضرتك", "who is", "about ahmed"]],
-    ["cantDo", ["إعلانات", "اعلانات", "فيسبوك ادز", "سوشيال", "سيو", "seo", "تصوير", "لوجو", "شعار", "هوية بصرية", "ads", "تطبيق موبايل", "تطبيقات", "mobile app", "app store", "بلاي ستور"]],
+    ["cantDo", ["إعلانات", "اعلانات", "فيسبوك ادز", "سوشيال", "سيو", "seo", "تصوير", "لوجو", "شعار", "هوية بصرية", "ads"]],
+    ["mobileApp", ["تطبيق موبايل", "تطبيقات", "mobile app", "mobile apps", "app store", "play store", "بلاي ستور", "ios app", "android app"]],
+    ["big", ["زي أمازون", "زي امازون", "بحجم أمازون", "like amazon", "نون", "سوق.كوم", "marketplace"]],
     ["canDo", ["تقدر تعمل", "ممكن تعمل", "تطبيق موبايل", "تعرف تعمل"]],
     ["need", ["محتاج", "محتاجة", "عايز حل", "عاوز حل", "مش عارف أبدأ", "مش عارف ابدأ", "محتار"]],
     ["thanks", ["شكرا", "شكرًا", "تسلم", "thanks", "thank you"]],
@@ -1438,6 +1448,8 @@
     const topics = detectTopics(text);
 
     // ٠) سؤال عن قدرة أو حاجة برّه تخصصه → رد صريح الأول
+    if (topics.indexOf("mobileApp") > -1) return answerTopic("mobileApp", false, text);
+    if (topics.indexOf("big") > -1) return answerTopic("big", false, text);
     if (topics.indexOf("cantDo") > -1) return answerTopic("cantDo", false, text);
     if (topics.indexOf("canDo") > -1) return answerTopic("canDo", false, text);
 
