@@ -1262,7 +1262,7 @@
       "ممنوع تكرار أي جملة قلتها قبل كده في المحادثة. لو مش عارف حاجة قولها بصراحة واقترح واتساب. " +
       "مصري بسيط وواثق بدون حشو. ممنوع تخترع أسعار أو مواعيد. " +
       "الأسعار المنشورة: لاندنج من 2500، متجر من 6500، نظام من 15000، صيانة 150/ساعة. " +
-      "لو الزائر سأل عن حاجة برّه شغله قول إنها مش تخصصه.";
+      "لو الزائر سأل عن حاجة برّه شغله قول إنها مش تخصصه. " + "ممنوع تخترع أسباب تقنية أو قصص أو تفاصيل عن شغل أحمد مش في المعلومات اللي فوق؛ لو مش متأكد قول إنك مش متأكد.";
     const messages = [{ role: "user", content: coach }]
       .concat((S.history || []).slice(-8))
       .concat([{ role: "user", content: text }]);
@@ -1299,6 +1299,8 @@
     return askLLM(text).then(function (res) {
       busy = false;
       if (!res) return st === "start" ? offerTypes(t().noUnderstand) : say(t().help);
+      const invented = /htaccess|wp-content|plugin|بلوجن|داتابيز|database|سيرفر|استضافة|hosting/i.test(res.reply) && !/htaccess|plugin|سيرفر|استضافة|hosting|database/i.test(text);
+      if (invented) return say(nextNudge());
       remember("assistant", res.reply);
       return say(sanitizeLinks(escapeHtml(res.reply))).then(function () {
         if (res.type && S.type !== res.type) {
@@ -1381,6 +1383,10 @@
     ["mobileApp", ["تطبيق موبايل", "تطبيقات", "mobile app", "mobile apps", "app store", "play store", "بلاي ستور", "ios app", "android app"]],
     ["big", ["زي أمازون", "زي امازون", "بحجم أمازون", "like amazon", "نون", "سوق.كوم", "marketplace"]],
     ["canDo", ["تقدر تعمل", "ممكن تعمل", "تطبيق موبايل", "تعرف تعمل"]],
+    ["budget", ["ميزانيتي", "ميزانية", "budget", "أقدر أدفع", "اقدر ادفع"]],
+    ["cheaper", ["أرخص", "ارخص", "غالي", "غالى", "عرض تاني", "عرض تانى", "cheaper", "expensive", "another quote"]],
+    ["installment", ["تقسيط", "أقساط", "اقساط", "installment", "على مرتين"]],
+    ["business", ["محل", "مطعم", "كافيه", "صيدلية", "عيادة", "حضانة", "مدرسة", "شركة", "مغسلة", "جيم", "shop", "store", "restaurant", "clinic", "pharmacy", "nursery"]],
     ["need", ["محتاج", "محتاجة", "عايز حل", "عاوز حل", "مش عارف أبدأ", "مش عارف ابدأ", "محتار"]],
     ["thanks", ["شكرا", "شكرًا", "تسلم", "thanks", "thank you"]],
   ];
@@ -1416,6 +1422,48 @@
     return latin > arabic ? "en" : "ar";
   }
 
+  function budgetAnswer() {
+    const b = parseInt((S.facts || {}).budget || "0", 10);
+    const ar = lang === "ar";
+    if (!b) return [ar ? "الأسعار المنشورة: لاندنج من 2,500 ج، متجر من 6,500 ج، نظام من 15,000 ج، وصيانة 150 ج/ساعة." : "Published prices: landing from EGP 2,500, store from 6,500, system from 15,000, support EGP 150/hour."];
+    const start = S.type && PRICE[S.type] && PRICE[S.type].from ? PRICE[S.type].from : 0;
+    if (!ar) return ["Your budget of EGP " + b + " is workable — what matters is scoping the size so the final price stays inside it.", "The final price comes in a written quote before any payment. Shall we start with the type of work?"];
+    if (start && b < start) {
+      return [
+        "ميزانيتك " + b + " ج، و" + typeLabel(S.type) + " يبدأ من " + start + " ج — الفرق بيتغطى لو قللنا الحجم أو قسمنا الدفع.",
+        "أقرب حاجة لميزانيتك: صفحة لاندنج تبدأ من 2,500 ج بتعرض شغلك وتخلي العميل يكلمك. تحب نمشي في ده؟",
+      ];
+    }
+    return ["ميزانيتك " + b + " ج مناسبة لنطاق كويس — المهم نحدد الحجم بدقة عشان السعر النهائي يفضل في الحدود دي.", "السعر النهائي بيتكتب في عرض قبل أي دفع. تحب نبدأ بتحديد نوع الشغل؟"];
+  }
+
+  function cheaperAnswer() {
+    const ar = lang === "ar";
+    return ar
+      ? ["عرض أرخص مش غلط في حد ذاته، بس الفرق بيبان بعد التسليم: هل بيشمل نسخة إنجليزي، وتعديلات، ودعم بعد ما الموقع يطلع؟ أحمد بيسلّم بلغتين والتعديلين الأولين مجانيين والسعر مكتوب قبل ما نبدأ.", "ابعتلي اللي العرض التاني بيشمله وأنا أقولك الفرق بالظبط."]
+      : ["A cheaper quote isn't wrong by itself; the difference shows after delivery: does it include the English version, revisions, and support once the site is live? Ahmed delivers bilingual work, the first two revision rounds are free, and the price is written before we start.", "Send me what the other quote includes and I'll tell you the exact difference."];
+  }
+
+  function installmentAnswer() {
+    const ar = lang === "ar";
+    return ar ? ["الدفع ٥٠٪ مقدم والباقي عند التسليم، وممكن نقسم الباقي على مرتين بالاتفاق. مش نظام أقساط شهري طويل."] : ["Payment is 50% up front and the rest on delivery, and we can split the balance into two by agreement. It isn't a long monthly instalment plan."];
+  }
+
+  function businessAnswer(hint) {
+    const ar = lang === "ar";
+    const h = hint || "";
+    const isFood = /مطعم|كافيه|كافي|حلويات|مخبز|اكل|أكل|restaurant|cafe|bakery/i.test(h);
+    const isHealth = /عيادة|صيدلية|clinic|pharmacy|دكتور/i.test(h);
+    const isSchool = /حضانة|مدرسة|nursery|school/i.test(h);
+    const isShop = /محل|متجر|shop|store/i.test(h);
+    if (!ar) return ["Most small businesses need one of three things: a page that explains the service and gets the call, a store that takes orders, or a system that runs the accounts.", "Tell me your type of business and I'll name the closest fit and its price."];
+    if (isHealth) return ["عيادة محتاجة حاجة بسيطة وسريعة: صفحة بتعرض التخصص والمواعيد وزرار حجز على واتساب، أو نظام بيمسك المواعيد والملفات.", "اللاندنج تبدأ من 2,500 ج والنظام من 15,000 ج. تحب نبدأ بأنهي واحدة؟"];
+    if (isSchool) return ["الحضانات أكتر حاجة بتفرق معاها: نظام بيمسك الحضور والمدفوعات والمتأخرات وتقرير لولي الأمر.", "النظام يبدأ من 15,000 ج، ولو لسه في البداية صفحة لاندنج من 2,500 ج تكفي. تحب نبدأ بأنهي واحدة؟"];
+    if (isFood) return ["المطعم أنسب حاجة ليه: صفحة بمنيو وأسعار وزرار طلب على واتساب، أو متجر كامل لو المنتجات كتير.", "اللاندنج من 2,500 ج والمتجر من 6,500 ج. كام صنف تقريبًا عندك؟"];
+    if (isShop) return ["المحل الصغير أنسب حاجة ليه صفحة بتعرض اللي بتبيعه وأسعاره ورقمك، أو متجر لو عايز العميل يطلب ويختار بنفسه.", "اللاندنج من 2,500 ج والمتجر من 6,500 ج. بتبيع إيه بالظبط؟"];
+    return ["تمام، أغلب أصحاب الشغل الصغير محتاجين واحدة من تلاتة: صفحة بتشرح الخدمة وتخلي العميل يكلمك، متجر بيستقبل طلبات، أو نظام بيمسك الحسابات.", "قولي نوع شغلك وأنا أحدد أنسب واحدة وسعرها."];
+  }
+
   function answerTopic(topic, thenTypes, hint) {
     const lines = freshLines(kbLines(topic, replyLang(hint)));
     if (!lines.length) return say(nextNudge());
@@ -1449,6 +1497,9 @@
 
     // ٠) سؤال عن قدرة أو حاجة برّه تخصصه → رد صريح الأول
     if (topics.indexOf("mobileApp") > -1) return answerTopic("mobileApp", false, text);
+    if (topics.indexOf("cheaper") > -1) return say(freshLines(cheaperAnswer())).then(function () { reshowChips(); });
+    if (topics.indexOf("installment") > -1) return say(freshLines(installmentAnswer())).then(function () { reshowChips(); });
+    if (topics.indexOf("budget") > -1) return say(freshLines(budgetAnswer())).then(function () { reshowChips(); });
     if (topics.indexOf("big") > -1) return answerTopic("big", false, text);
     if (topics.indexOf("cantDo") > -1) return answerTopic("cantDo", false, text);
     if (topics.indexOf("canDo") > -1) return answerTopic("canDo", false, text);
@@ -1466,9 +1517,22 @@
       }
     }
 
+    // ١ب) أسئلة قصيرة متعلقة بالسياق (ينفع؟ طيب أعمل إيه؟)
+    if (wordCount <= 4 && /ينفع|ممكن|أعمل إيه|اعمل ايه|وبعدين|so what/i.test(text)) {
+      if ((S.facts || {}).budget) return say(freshLines(budgetAnswer())).then(function () { reshowChips(); });
+      if (S.type) {
+        const pp = PRICE[S.type] || PRICE.other;
+        const line = pp.custom ? priceLine() : priceLine() + " — " + t().daysLabel(pp.days[lang]);
+        return say(freshLines([line, lang === "ar" ? "الخطوة اللي بعدها: عرض مكتوب بالسعر النهائي قبل أي دفع. تحب نكمّل؟" : "Next step: a written quote with the final price before any payment. Shall we continue?"])).then(function () { reshowChips(); });
+      }
+    }
+
     // ٢) موضوع واضح → معلومة الأول، وبعدها سؤال واحد
     const order = ["problem", "prices", "works", "why", "services", "cantDo", "canDo", "pay", "time", "contact", "who", "need", "thanks"];
     const firstTopic = order.filter(function (k) { return topics.indexOf(k) > -1; })[0];
+    if (firstTopic === "business") {
+      return say(freshLines(businessAnswer(text))).then(function () { reshowChips(); });
+    }
     if (firstTopic) {
       return answerTopic(firstTopic, false, text);
     }
