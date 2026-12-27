@@ -607,10 +607,8 @@
     badge.innerHTML =
       '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>' +
       (lang === "ar" ? "مدعوم بالذكاء الاصطناعي" : "AI-powered");
-    const nmRow = el("div", "pa-nm");
-    nmRow.append(nm, badge);
-    statusEl = el("span", null, t().status);
-    who.append(nmRow, statusEl);
+    statusEl = el("span", "pa-status", t().status);
+    who.append(nm, badge, statusEl);
     const tools = el("div", "pa-x");
     const langBtn = el("button", "pa-ib", t().langBtn);
     langBtn.type = "button";
