@@ -1259,7 +1259,7 @@
     if (!llmEnabled()) return Promise.resolve(null);
     const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
     const timer = setTimeout(function () { if (ctl) ctl.abort(); }, CFG.llm.timeout || 6000);
-    const coach =
+    const coach = factsBrief() + " " +
       "تعليمات الرد: ابدأ بمعلومة مفيدة أو مثال من شغل أحمد، وبعدها سؤال واحد قصير بس. " +
       "ممنوع تكرار أي جملة قلتها قبل كده في المحادثة. لو مش عارف حاجة قولها بصراحة واقترح واتساب. " +
       "مصري بسيط وواثق بدون حشو. ممنوع تخترع أسعار أو مواعيد. " +
@@ -1505,6 +1505,12 @@
     }
     if (/[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(r)) return true;
     // سعر مخترع
+    const usdNums = (r.match(/\$\s*(\d{1,4})|(\d{1,4})\s*(دولار|dollar|usd)/gi) || []);
+    const usdOk = [usd(2500), usd(6500), usd(15000), usd(150), 3, 4, 5];
+    for (let i = 0; i < usdNums.length; i++) {
+      const n = parseInt(usdNums[i].replace(/[^\d]/g, ""), 10);
+      if (n && usdOk.indexOf(n) === -1) return true;
+    }
     const money = r.match(/(\d[\d,\.]{2,})\s*(ج|جنيه|egp|pounds?)/gi) || [];
     for (let i = 0; i < money.length; i++) {
       const n = parseInt(money[i].replace(/[^\d]/g, ""), 10);
@@ -1535,11 +1541,26 @@
 
   function offerLead() {
     const ar = lang === "ar";
-    S.step = "name";
-    S.pending = null;
+    S.step = "consent";
     save();
-    return say([ar ? "أسرع خطوة: اكتب اسمك ورقمك وأحمد يكلمك ويظبط معاك السعر والتفاصيل." : "Fastest next step: write your name and number and Ahmed calls you to settle the price and details."]).then(function () {
-      stepName();
+    return say([ar ? "لو تحب، أسجّل اسمك ورقمك ويبقى أحمد يكلمك بنفسه يظبط السعر والتفاصيل." : "If you like, I can take your name and number and Ahmed calls you to settle the price and details."]).then(function () {
+      chips(
+        [
+          ["__yes", ar ? "أيوه سجّل بياناتي" : "Yes, take my details"],
+          ["__no", ar ? "لأ، كمل معايا هنا" : "No, keep going here"],
+        ],
+        function (pick) {
+          if (pick === "__yes") {
+            S.step = "name";
+            save();
+            say([ar ? "اكتب اسمك الأول." : "Write your name first."]).then(function () { stepName(); if (input && input.focus) input.focus(); });
+          } else {
+            S.step = S.type ? "q" : "start";
+            save();
+            say([ar ? "تمام، كمل معايا — تحب تعرف إيه؟" : "Fine, let's keep going — what would you like to know?"]).then(function () { reshowChips(); });
+          }
+        }
+      );
     });
   }
 
@@ -1572,13 +1593,7 @@
   }
 
   function startAnswer() {
-    const ar = lang === "ar";
-    S.step = "name";
-    S.pending = null;
-    save();
-    return say([ar ? "تمام، نبدأ. الاسم بس وأنا أجهّز الطلب لأحمد." : "Good, let's start. Just your name and I'll prepare the request for Ahmed."]).then(function () {
-      return say(t().askName);
-    });
+    return offerLead();
   }
 
   function recapAnswer() {
@@ -1654,13 +1669,106 @@
     });
   }
 
+
+  /* ===== حقائق الموقع: المصدر الوحيد المسموح للموديل ===== */
+  const USD_RATE = 53.87; // تقريب ٢٧ ديسمبر ٢٠٢٦ (Xe/Wise)
+  function usd(egp) { return Math.round(egp / USD_RATE / 5) * 5; }
+  function factsBrief() {
+    return [
+      "معلومات أحمد حسن الرسمية (استخدمها بس، وممنوع تخترع غيرها):",
+      "بيبني: صفحات لاندنج، متاجر أونلاين، أنظمة إدارة (حضانات/عيادات/محلات)، صيانة مواقع، ومواقع شخصية. عربي وإنجليزي، موبايل أول، وربط الطلبات على واتساب.",
+      "الأسعار المنشورة بالجنيه المصري: لاندنج تبدأ من 2,500 ج (حوالي $" + usd(2500) + ")، متجر من 6,500 ج (حوالي $" + usd(6500) + ")، نظام إدارة من 15,000 ج (حوالي $" + usd(15000) + ")، صيانة 150 ج/ساعة (حوالي $" + Math.max(3, usd(150)) + "). الموقع الشخصي سعره حسب الحجم.",
+      "لو الزائر بيتكلم في عملة تانية (دولار/ريال/درهم/يورو): حوّل السعر المنشور تقريبًا وقل إنه تقريبي وسعر الصرف بيتثبت في العرض المكتوب.",
+      "المدة: لاندنج 3–5 أيام، متجر 5–7 أيام، النظام حسب الحجم في العرض.",
+      "الدفع: 50% مقدم والباقي عند التسليم (إنستاباي/فودافون كاش/تحويل بنكي)، وبره مصر الطريقة بتتفق مع أحمد على واتساب قبل أي دفع. مفيش باي بال مؤكد — متقولش إنه متاح.",
+      "التواصل: واتساب +20 114 772 9020 فقط. مفيش إيميل منشور.",
+      "أعمال حقيقية: /shabaka/ (منصة كاملة)، /demos/cute-kids-system.html (نظام حضانة)، /demos/abu-hussein.html (متجر حلواني)، /demos/eshraq-optics.html (صفحة عيادة بصريات)، /Shamaet-Nour-Store/ (متجر بلغتين)، /CV_Builder/.",
+      "مش تخصصه: إعلانات مدفوعة، تصوير، هوية بصرية كاملة، تطبيقات أصلية على المتاجر.",
+      "ممنوع تمامًا: أي رقم تليفون أو إيميل أو سعر مش في القائمة فوق، وأي قصة أو سبب تقني مخترع.",
+      "أسلوب الرد: مصري بسيط وواثق، معلومة الأول وبعدها سؤال واحد قصير على الأكثر، ممنوع تكرار جملة قلتها قبل كده، ومتسألش عن الاسم أو الرقم إلا لو الزائر نفسه قال إنه عايز يتواصل مع أحمد.",
+    ].join(" ");
+  }
+
   function onUserText(text) {
     bubble(escapeHtml(text), "user");
     remember("user", text);
-    const hit = detectType(text);
-    const intents = detectAll(text);
+    const tl = replyLang(text);
+    if (tl !== lang && /[A-Za-z]/.test(text)) { lang = tl; save(); }
     S.facts = extractFacts(text, S.facts || {});
     save();
+
+    if (S.step === "name") return handleName(text);
+    if (S.step === "phone") return handlePhone(text);
+    if (S.step === "details") return handleDetails(text);
+
+    return modelFirst(text);
+  }
+
+  function looksLikeName(t) {
+    const s = String(t || "").trim();
+    if (!s || s.length > 30) return false;
+    if (/[0-9\u0660-\u0669؟?،,.:;!@#$%^&*()+=\/\\|<>~`"']/.test(s)) return false;
+    const words = s.split(/\s+/).filter(Boolean);
+    if (!words.length || words.length > 3) return false;
+    if (!/^[\u0600-\u06FFa-zA-Z\s\-]+$/.test(s)) return false;
+    if (/(ميزانية|ميزانيتي|دولار|ريال|درهم|يورو|جنيه|سعر|بكام|بكم|عايز|عاوز|محتاج|مش|ممكن|ينفع|ازاي|إزاي|ليه|امتى|إمتى|وقت|فلوس|اسعار|أسعار|شغل|موقع|متجر|نظام|صفحة|budget|price|cost|dollar|euro|riyal|how|what|need|want|website|store|system)/i.test(s)) return false;
+    return true;
+  }
+
+  function handleName(text) {
+    const ar = lang === "ar";
+    if (looksLikeName(text)) {
+      S.name = text.trim().slice(0, 40);
+      S.step = "phone";
+      save();
+      return say([ar ? "تمام يا " + S.name + ". رقم الموبايل اللي أحمد يكلمك عليه؟" : "Thanks " + S.name + ". What mobile number should Ahmed call?"]).then(function () {
+        stepPhone();
+        if (input && input.focus) input.focus();
+      });
+    }
+    return modelFirst(text).then(function () {
+      return say(["__FORCE__" + (ar ? "ولو حابب أسجّل اسمك، اكتب الاسم بس (كلمة أو كلمتين)." : "If you want me to note it down, just write your name (one or two words).")]);
+    });
+  }
+
+  function handlePhone(text) {
+    const ar = lang === "ar";
+    const digits = String(text).replace(/[^0-9+]/g, "");
+    if (digits.replace(/\D/g, "").length >= 8 && digits.replace(/\D/g, "").length <= 15) {
+      S.phone = digits.slice(0, 20);
+      S.step = "details";
+      save();
+      return say([ar ? "سجّلته. تحب تقولي أي تفاصيل عن المشروع؟ (أو اضغط «اختصرها»)" : "Noted. Anything else about the project? (or press Skip)"]).then(function () { stepDetails(); });
+    }
+    return modelFirst(text).then(function () {
+      return say(["__FORCE__" + (ar ? "ولو تحب أحمد يكلمك، اكتب رقم الموبايل بس زي 01xxxxxxxxx." : "If you'd like Ahmed to call, just write the mobile number like 01xxxxxxxxx.")]);
+    });
+  }
+
+  function handleDetails(text) {
+    S.details = String(text).slice(0, 400);
+    S.step = "review";
+    save();
+    return runStep();
+  }
+
+  /* الموديل الأول: كل رسالة تروح للموديل بمعلومات الموقع؛ القواعد احتياطي لو فشل */
+  function modelFirst(text) {
+    if (!llmEnabled()) return rulesAnswer(text);
+    return askLLM(text).then(function (res) {
+      if (res && res.reply && !badReply(res.reply)) {
+        remember("assistant", res.reply);
+        return say(sanitizeLinks(escapeHtml(res.reply))).then(function () {
+          if (S.step === "consent" || S.step === "start") { /* سيب الزائر يكمل كلام */ }
+        });
+      }
+      return rulesAnswer(text);
+    });
+  }
+
+  function rulesAnswer(text) {
+    const hit = detectType(text);
+    const intents = detectAll(text);
 
     if (S.step === "name") {
       S.name = text.slice(0, 60);
