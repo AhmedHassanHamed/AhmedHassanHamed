@@ -716,10 +716,12 @@
   }
 
   function bubble(text, who, silent) {
+    const force = typeof text === "string" && text.indexOf("__FORCE__") === 0;
+    if (force) text = text.slice(9);
     const m = el("p", "pa-msg " + (who || "bot"));
     msgs.appendChild(m);
     scrollDown();
-    if (!silent && (who || "bot") === "bot" && typeof saidBefore === "function" && saidBefore(text)) {
+    if (!silent && !force && (who || "bot") === "bot" && typeof saidBefore === "function" && saidBefore(text)) {
       const alt = typeof nextNudge === "function" ? nextNudge() : "";
       if (alt && !saidBefore(alt)) text = alt;
     }
@@ -1513,6 +1515,34 @@
     return false;
   }
 
+  function contactShort() {
+    const ar = lang === "ar";
+    S.contactN = (S.contactN || 0) + 1;
+    save();
+    const arLines = [
+      "الرقم: +20 114 772 9020 على واتساب.",
+      "+20 114 772 9020 — واتساب أحمد، وممكن تكتب اسمك ورقمك هنا وأنا أوصّله.",
+      "على واتساب: +20 114 772 9020. تحب أحمد يكلمك؟ اكتب اسمك ورقمك.",
+    ];
+    const enLines = [
+      "The number: +20 114 772 9020 on WhatsApp.",
+      "+20 114 772 9020 — Ahmed's WhatsApp, or leave your name and number here and I'll pass it on.",
+      "WhatsApp: +20 114 772 9020. Want Ahmed to call you? Write your name and number.",
+    ];
+    const list = ar ? arLines : enLines;
+    return "__FORCE__" + list[(S.contactN - 1) % list.length];
+  }
+
+  function offerLead() {
+    const ar = lang === "ar";
+    S.step = "name";
+    S.pending = null;
+    save();
+    return say([ar ? "أسرع خطوة: اكتب اسمك ورقمك وأحمد يكلمك ويظبط معاك السعر والتفاصيل." : "Fastest next step: write your name and number and Ahmed calls you to settle the price and details."]).then(function () {
+      stepName();
+    });
+  }
+
   function contactAnswer() {
     const ar = lang === "ar";
     return ar
@@ -1649,7 +1679,7 @@
     if (topics.indexOf("contact") > -1) {
       const cl = freshLines(contactAnswer());
       if (cl.length) return say(cl).then(function () { reshowChips(); });
-      return say([lang === "ar" ? "ده الرقم: +20 114 772 9020 — ابعته على واتساب في أي وقت، أو اكتب اسمك ورقمك هنا وأنا أوصّله لأحمد." : "Here it is: +20 114 772 9020 — message it any time, or write your name and number here and I'll pass it to Ahmed."]).then(function () { reshowChips(); });
+      return say([contactShort()]).then(function () { reshowChips(); });
     }
     if (/\d{3,5}\s*(ج|جنيه)?/.test(text) && /قال|عرض|أرخص|ارخص|quote|offered|cheaper|بس هو/i.test(text)) {
       return say(freshLines(compareAnswer(text))).then(function () { reshowChips(); });
@@ -1686,7 +1716,10 @@
     }
 
     // ١ب) أسئلة قصيرة متعلقة بالسياق (ينفع؟ طيب أعمل إيه؟)
-    if (wordCount <= 4 && /ينفع|ممكن|أعمل إيه|اعمل ايه|وبعدين|so what/i.test(text)) {
+    if (wordCount <= 5 && /أعمل إيه|اعمل ايه|وبعدين|أعمل اية|what now|next step|so what/i.test(text)) {
+      return offerLead();
+    }
+    if (wordCount <= 4 && /ينفع|ممكن/i.test(text)) {
       if ((S.facts || {}).budget) return say(freshOr(budgetAnswer(), leadAsk())).then(function () { reshowChips(); });
       if (S.type) {
         const pp = PRICE[S.type] || PRICE.other;
@@ -1748,6 +1781,7 @@
     const c4 = contextAnswer();
     if (c4) return c4;
     if (st === "review") return say(t().reviewHint);
+    if (S.type) return offerLead();
     if (st === "confirm") return confirmType(S.pending || "landing");
     return say(nextNudge());
   }
