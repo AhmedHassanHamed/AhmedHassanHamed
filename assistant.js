@@ -1259,7 +1259,7 @@
     if (!llmEnabled()) return Promise.resolve(null);
     const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
     const timer = setTimeout(function () { if (ctl) ctl.abort(); }, CFG.llm.timeout || 6000);
-    const coach = factsBrief() + " رد بمعلومة مفيدة وسؤال واحد قصير، مصري بسيط، من غير تكرار، ومتسألش عن الاسم غير لو الزائر طلب يتواصل.";
+    const coach = factsBrief() + " لو الزائر ذكر عملة غير الجنيه اكتب الأرقام بالعملة دي في نفس الرد فورًا (~45/120/280 دولار) قبل أي سؤال. رد بمعلومة وسؤال واحد قصير، مصري بسيط، من غير تكرار، ومتسألش عن الاسم غير لو الزائر طلب يتواصل.";
     const messages = [{ role: "user", content: coach }]
       .concat((S.history || []).slice(-2).map(function (m) { return { role: m.role, content: String(m.content).slice(0, 120) }; }))
       .concat([{ role: "user", content: text }]);
@@ -1671,7 +1671,7 @@
   const USD_RATE = 53.87; // تقريب ٢٧ ديسمبر ٢٠٢٦ (Xe/Wise)
   function usd(egp) { return Math.round(egp / USD_RATE / 5) * 5; }
   function factsBrief() {
-    return "أحمد: لاندنج 2500ج(~$45)، متجر 6500ج(~$120)، نظام 15000ج(~$280)، صيانة 150ج/س. مدة 3-5 و5-7 يوم. دفع 50% مقدم والباقي عند التسليم، وبره مصر يتفق على واتساب +201147729020. بيعمل مواقع ومتاجر وأنظمة عربي/إنجليزي. مش تخصصه: إعلانات/تصوير/هوية/تطبيقات أصلية. ممنوع أي رقم أو سعر غير ده.";
+    return "أحمد: لاندنج 2500ج(~$45)، متجر 6500ج(~$120)، نظام 15000ج(~$280)، صيانة 150ج/س(~$3). مدة 3-5 و5-7 يوم. دفع 50% مقدم والباقي عند التسليم، وبره مصر يتفق على واتساب +201147729020. مواقع ومتاجر وأنظمة عربي/إنجليزي. مش تخصصه: إعلانات/تصوير/هوية/تطبيقات. ممنوع أي رقم أو سعر غير ده.";
   }
 
   function onUserText(text) {
