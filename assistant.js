@@ -603,6 +603,11 @@
     av.appendChild(img);
     const who = el("div", "pa-who");
     const nm = el("b", null, t().title);
+    const badge = el("span", "pa-badge");
+    badge.innerHTML =
+      '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>' +
+      (lang === "ar" ? "مدعوم بالذكاء الاصطناعي" : "AI-powered");
+    nm.after(badge);
     statusEl = el("span", null, t().status);
     who.append(nm, statusEl);
     const tools = el("div", "pa-x");
@@ -625,7 +630,7 @@
       '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     x.setAttribute("aria-label", t().close);
     x.addEventListener("click", () => toggle(false));
-    const restartBtn = el("button", "pa-ib", lang === "ar" ? "جديد" : "New");
+    const restartBtn = el("button", "pa-ib pa-new", lang === "ar" ? "جديد" : "New");
     restartBtn.type = "button";
     restartBtn.setAttribute("aria-label", t().restart);
     restartBtn.title = t().restart;
@@ -665,7 +670,10 @@
       onUserText(v);
     });
 
-    panel.append(head, msgs, note, form);
+    const hint = el("p", "pa-hint", lang === "ar" ? "بيفهم من كلامك — اكتب بالعربي أو الإنجليزي" : "Understands what you type — Arabic or English");
+    hint.id = "pa-hint";
+    if (S.hinted) hint.hidden = true;
+    panel.append(head, msgs, note, hint, form);
     document.body.appendChild(panel);
 
     document.addEventListener("keydown", (e) => {
@@ -675,7 +683,11 @@
 
   /* ===== 7. رسم الرسايل ===== */
   function scrollDown() {
-    msgs.scrollTop = msgs.scrollHeight;
+    try {
+      msgs.scrollTo({ top: msgs.scrollHeight, behavior: reduceMotion ? "auto" : "smooth" });
+    } catch (e) {
+      msgs.scrollTop = msgs.scrollHeight;
+    }
   }
 
   const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -694,8 +706,9 @@
       return Promise.resolve();
     }
     const plain = html;
-    const total = Math.min(700, Math.max(200, plain.length * 12));
-    const tick = 30;
+    const total = Math.min(620, Math.max(220, plain.length * 8));
+    const tick = 24;
+    node.classList.add("pa-streaming");
     const per = Math.max(1, Math.ceil(plain.length / (total / tick)));
     let i = 0;
     setStatus("type");
@@ -707,6 +720,7 @@
         if (i >= plain.length) {
           clearInterval(id);
           node.innerHTML = html;
+          node.classList.remove("pa-streaming");
           setStatus("on");
           scrollDown();
           resolve();
@@ -718,8 +732,20 @@
   function bubble(text, who, silent) {
     const force = typeof text === "string" && text.indexOf("__FORCE__") === 0;
     if (force) text = text.slice(9);
+    const isBot = (who || "bot") === "bot";
     const m = el("p", "pa-msg " + (who || "bot"));
-    msgs.appendChild(m);
+    if (isBot) {
+      const row = el("div", "pa-row");
+      const av2 = el("img", "pa-msg-av");
+      av2.src = CFG.portrait;
+      av2.alt = "";
+      av2.width = 26;
+      av2.height = 26;
+      row.append(av2, m);
+      msgs.appendChild(row);
+    } else {
+      msgs.appendChild(m);
+    }
     scrollDown();
     if (!silent && !force && (who || "bot") === "bot" && typeof saidBefore === "function" && saidBefore(text)) {
       const alt = typeof nextNudge === "function" ? nextNudge() : "";
@@ -739,8 +765,10 @@
   }
 
   function typing() {
-    const ty = el("div", "pa-typing");
-    ty.innerHTML = "<i></i><i></i><i></i>";
+    const ty = el("div", "pa-think");
+    ty.innerHTML =
+      '<img class="pa-msg-av" src="' + CFG.portrait + '" alt="" width="26" height="26">' +
+      '<span class="pa-think-bub"><em>' + (lang === "ar" ? "بيفكر…" : "Thinking…") + "</em><i></i><i></i><i></i></span>";
     msgs.appendChild(ty);
     scrollDown();
     return ty;
@@ -770,6 +798,23 @@
           }, delay == null ? 520 : Math.min(900, delay));
         })
     );
+  }
+
+  function suggestNext() {
+    if (["name", "phone", "details", "review", "done"].indexOf(S.step) > -1) return;
+    const ar = lang === "ar";
+    const base = {
+      store: ar ? ["بكام المتجر؟", "كام ياخد وقت؟", "كلمني على واتساب"] : ["How much for a store?", "How long does it take?", "Message me on WhatsApp"],
+      landing: ar ? ["بكام اللاندنج؟", "ممكن أشوف شغل زي كده؟", "كلمني على واتساب"] : ["How much for a landing page?", "Can I see similar work?", "Message me on WhatsApp"],
+      system: ar ? ["بكام النظام؟", "فيه مثال لنظام شغال؟", "كلمني على واتساب"] : ["How much for a system?", "Any live example?", "Message me on WhatsApp"],
+      portfolio: ar ? ["بكام الموقع الشخصي؟", "ممكن أشوف أعمالك؟", "كلمني على واتساب"] : ["How much for a personal site?", "Can I see your work?", "Message me on WhatsApp"],
+      support: ar ? ["الصيانة بكام؟", "بتصلّح إيه بالظبط؟", "كلمني على واتساب"] : ["What does support cost?", "What do you fix?", "Message me on WhatsApp"],
+    };
+    const list = (base[S.type] || (ar ? ["بكام المتجر؟", "بتعمل إيه بالظبط؟", "كلمني على واتساب"] : ["How much for a store?", "What do you build?", "Message me on WhatsApp"]))
+      .filter(function (x) { return !saidBefore(x); })
+      .slice(0, 3);
+    if (!list.length) return;
+    chipsNow(list.map(function (x) { return [x, x]; }), function (id) { onUserText(id); });
   }
 
   function chips(list, onPick) {
@@ -1677,6 +1722,12 @@
   function onUserText(text) {
     bubble(escapeHtml(text), "user");
     remember("user", text);
+    if (!S.hinted) {
+      S.hinted = true;
+      save();
+      const h = document.getElementById("pa-hint");
+      if (h) h.hidden = true;
+    }
     const tl = replyLang(text);
     if (tl !== lang && /[A-Za-z]/.test(text)) { lang = tl; save(); }
     S.facts = extractFacts(text, S.facts || {});
@@ -1750,6 +1801,7 @@
         const wantsContact = /اسمك|اسم حضرتك|رقمك|رقم الموبايل|your name|your number|phone number|mobile number/i.test(res.reply);
         lastAskedContact = wantsContact;
         return say(sanitizeLinks(escapeHtml(res.reply))).then(function () {
+          suggestNext();
           if (wantsContact && S.step !== "name" && S.step !== "phone" && S.step !== "details") {
             S.step = "name";
             save();
