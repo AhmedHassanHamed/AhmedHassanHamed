@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eldorado Lodge — دهب | حجز مباشر</title>
+<meta name="description" content="نموذج مبدئي لموقع حجز مباشر للودج في دهب: غرف، أسعار تقديرية، وحجز على واتساب قبل الوصول.">
+<meta property="og:title" content="Eldorado Lodge — حجز مباشر في دهب">
+<meta property="og:description" content="غرف على البحر في دهب، حجز قبل الوصول، والتأكيد على واتساب.">
+<meta property="og:image" content="photos/beach1.jpg">
+<meta name="theme-color" content="#123c3f">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">E</span>
+      <span class="brand-name">Eldorado Lodge</span>
+    </a>
+    <div class="head-right">
+      <a class="head-phone" href="tel:+201003286495" dir="ltr">010 03286495</a>
+      <button type="button" id="langBtn" class="lang-btn" aria-label="Change language">English</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img src="photos/beach1.jpg" alt="شط بمية فيروزية" class="hero-img">
+    <div class="hero-shade"></div>
+    <div class="wrap hero-copy">
+      <p class="hero-kicker" data-i18n="kicker">دهب، جنوب سيناء</p>
+      <h1>Eldorado Lodge</h1>
+      <p class="hero-line" data-i18n="heroLine">لودج على البحر: غرف بسيطة ومريحة، مطعم وبار على الشط، وشعاب على بعد خطوات.</p>
+      <a class="btn btn-primary" href="#booking" data-i18n="heroCta">احجز غرفتك</a>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <p class="lead" data-i18n="intro">من هنا تقدر تحجز غرفتك قبل ما توصل، وتأكيد الحجز يوصلك على واتساب. اختار التواريخ والغرفة، وشوف السعر التقديري، وابعت الطلب للاستقبال في نفس اللحظة.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2 class="section-title" data-i18n="galleryTitle">اللودج</h2>
+    <div class="gallery">
+      <img src="photos/terrace.jpg" alt="تراس خشب وقت الغروب" loading="lazy">
+      <img src="photos/restaurant.jpg" alt="مطعم على الشط" loading="lazy">
+      <img src="photos/reef.jpg" alt="شعاب وأسماك" loading="lazy">
+    </div>
+    <p class="note" data-i18n="photoNote">صور توضيحية للنموذج — مش صور اللودج الفعلية.</p>
+  </section>
+
+  <section class="wrap section" id="rooms">
+    <h2 class="section-title" data-i18n="roomsTitle">الغرف والأسعار</h2>
+    <div class="rooms" id="roomsList"></div>
+  </section>
+
+  <section class="wrap section" id="booking">
+    <h2 class="section-title" data-i18n="bookTitle">احجز غرفتك</h2>
+    <div class="booking-card">
+      <div class="fields">
+        <label class="field">
+          <span data-i18n="checkIn">تاريخ الوصول</span>
+          <input type="date" id="checkIn">
+        </label>
+        <label class="field">
+          <span data-i18n="checkOut">تاريخ المغادرة</span>
+          <input type="date" id="checkOut">
+        </label>
+        <label class="field">
+          <span data-i18n="guests">عدد الأفراد</span>
+          <select id="guests"></select>
+        </label>
+        <label class="field">
+          <span data-i18n="room">الغرفة</span>
+          <select id="room"></select>
+        </label>
+      </div>
+      <p class="summary" id="summary"></p>
+      <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1a11 11 0 0 1-4.3-2.8 9 9 0 0 1-1.9-3c-.2-.6 0-1.2.3-1.6l.6-.7c.2-.2.5-.2.7.1l.9 1.5c.1.2.1.4 0 .6l-.4.5c-.1.2-.1.4 0 .5.4.7 1.5 1.9 2.4 2.3.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.5.8c.3.1.3.5.2.8Z"/></svg>
+        <span data-i18n="waCta">احجز على واتساب</span>
+      </a>
+      <p class="hint" data-i18n="waHint">هيفتح واتساب برسالة فيها التواريخ وعدد الأفراد والغرفة، وتبعتّها للودج.</p>
+      <div class="warn">
+        <strong data-i18n="warnTitle">الأسعار تقديرية للعرض</strong>
+        <p data-i18n="warnBody">الأرقام دي مش أسعار اللودج الرسمية. الأسعار النهائية والتوافر بيتأكدوا مع الاستقبال على واتساب قبل أي دفع.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2 class="section-title" data-i18n="whyTitle">ليه تحجز من هنا</h2>
+    <ul class="why">
+      <li data-i18n="why1">تختار الغرفة والتواريخ وتشوف السعر التقديري في نفس الصفحة.</li>
+      <li data-i18n="why2">الطلب يوصل على واتساب الاستقبال مباشرة، من غير عمولة ولا وسيط.</li>
+      <li data-i18n="why3">تأكيد التوافر والسعر النهائي يوصلك في نفس المحادثة.</li>
+    </ul>
+  </section>
+
+  <section class="wrap section">
+    <h2 class="section-title" data-i18n="factsTitle">نبذة سريعة</h2>
+    <dl class="facts">
+      <div><dt data-i18n="f1k">المكان</dt><dd data-i18n="f1v">دهب، على البحر</dd></div>
+      <div><dt data-i18n="f2k">المطعم</dt><dd data-i18n="f2v">مطعم وبار على الشط</dd></div>
+      <div><dt data-i18n="f3k">الأنشطة</dt><dd data-i18n="f3v">غطس وسنوركل وويند سيرف</dd></div>
+      <div><dt data-i18n="f4k">المطار</dt><dd data-i18n="f4v">توصيل من مطار شرم عند الطلب</dd></div>
+      <div><dt data-i18n="f5k">التقييم</dt><dd data-i18n="f5v">4.2 من 792 تقييم على جوجل</dd></div>
+    </dl>
+    <p class="place-line">
+      <span data-i18n="placeText">اللودج في دهب على الشط، قريب من مراكز الغطس ومنطقة الجاردن.</span>
+      <a href="https://www.google.com/maps/place/Eldorado+Lodge+%26+Restaurant" target="_blank" rel="noopener" data-i18n="mapLink">افتح المكان على خرائط جوجل</a>
+    </p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p data-i18n="footer">صفحة عرض مبدئية (نموذج) لموقع حجز مباشر — البيانات الأساسية من الصفحة العامة للمكان، والصور توضيحية. الحجز الفعلي بيتم على واتساب.</p>
+    <p class="foot-phone" dir="ltr">Eldorado Lodge · Dahab · 010 03286495</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
